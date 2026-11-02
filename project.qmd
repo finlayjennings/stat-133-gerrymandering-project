@@ -1,6 +1,6 @@
 ---
-title: Your Title Here
-author: Your Name Here
+title: Data Analysis and Gerrymandering of California 2024 Election Data
+author: Finlay Jennings
 format: dashboard
 ---
 
@@ -50,30 +50,354 @@ project_files/ folder, the _extensions/ folder, and data/clean/.
 ```{r}
 #| label: setup
 #| include: false
-# Load the packages you use here.
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(tidyr)
+library(jsonlite)
+library(stringr)
+library(lubridate)
+library(gt)
 library(tidyverse)
+library(leaflet)
+library(httr2)
+library(shiny)
+library(readxl)
+library(sf)
 ```
 
 ```{r}
 #| label: part-2
 #| include: false
-# Your code here.
 
-# Example (delete): save the plot as an object; the Data Cleaning page prints it.
-example_plot <- ggplot(mpg, aes(x = displ, y = hwy)) +
-  geom_point()
+votes_raw_data <- read_csv("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/state_g24_sov_data_by_g24_srprec.csv", show_col_types = FALSE)
+
+votes <- votes_raw_data
+
+# 25,245 rows
+# 76 columns
+
+# col types
+column_types <- tibble(column = names(votes), type = sapply(votes, \(x) class(x)[1]))
+
+# missing values
+missing_values <- tibble(column = names(votes),
+  missing = sapply(votes, \(x) sum(is.na(x))),
+  percent_missing = round(sapply(votes, \(x) mean(is.na(x)) * 100), 2)) |>
+  arrange(desc(missing))
+
+# duplicate rows
+duplicate_values <- tibble(
+  measure = c("Total rows",
+    "Duplicate rows",
+    "Rows remaining after removing duplicates"),
+  count = c(nrow(votes), sum(duplicated(votes)), nrow(distinct(votes))))
+
+# distinct values in each col
+distinct_values <- tibble(
+  column = names(votes),
+  distinct_values = sapply(votes, n_distinct))
+
+# summary of data
+numeric_summary <- votes |>
+  select(where(is.numeric)) |>
+  summary()
+
+# removed columns with 0 values in all rows
+votes_clean <- votes |>
+  select(where(~ !all(.x == 0, na.rm = FALSE)))
 ```
+
 
 ```{r}
 #| label: part-3
 #| include: false
-# Your code here.
+
+candidates <- read_csv("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-candidates-by-district.csv")
+official_data <- read_excel("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx")
+
+# Q1
+congressional_votes <- votes_clean |>
+  filter(!str_detect(SRPREC, regex("TOT", ignore_case = TRUE))) |>
+  mutate(across(starts_with("CNG"),
+      ~ parse_number(.x, na = c("", "***")))) |>
+  group_by(CDDIST) |>
+  summarise(across(starts_with("CNG"), ~ sum(.x, na.rm = TRUE)), .groups = "drop")
+
+print(congressional_votes, n = 10)
+
+
+official_raw <- read_excel("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx", col_names = FALSE)
+
+# rows that identify congressional districts
+district_rows <- which(str_detect(coalesce(as.character(official_raw[[1]]), ""), regex("Congressional District", ignore_case = TRUE)))
+
+# candidate names, party labels, and official district totals
+official_totals <- lapply(district_rows, function(i) {
+
+  district_number <- parse_number(as.character(official_raw[[1]][i]))
+
+  next_district <- district_rows[district_rows > i]
+
+  end_row <- if (length(next_district) > 0) {
+    next_district[1] - 1
+  } else {
+    nrow(official_raw)
+  }
+
+  section <- official_raw[i:end_row, ]
+
+  # total districts row
+  total_row <- which(
+    str_detect(
+      coalesce(as.character(section[[1]]), ""),
+      regex("^District Totals$", ignore_case = TRUE)))
+
+  if (length(total_row) == 0) return(NULL)
+
+  total_row <- total_row[1]
+
+  # candidate names and party labels
+  candidate_rows <- which(
+    str_detect(
+      coalesce(as.character(section[[2]]), ""),
+      regex("DEM|REP|IND", ignore_case = TRUE)
+    ) &
+    str_detect(
+      coalesce(as.character(section[[3]]), ""),
+      regex("DEM|REP|IND", ignore_case = TRUE)
+    )
+  )
+
+  if (length(candidate_rows) == 0) return(NULL)
+
+  party_row <- candidate_rows[1]
+  totals <- section[total_row, ]
+
+  tibble(
+    CDDIST = district_number,
+    official_candidate1 = parse_number(as.character(totals[[2]])),
+    official_candidate2 = parse_number(as.character(totals[[3]])),
+    party1 = as.character(section[[2]][party_row]),
+    party2 = as.character(section[[3]][party_row])
+  )
+}) |>
+  bind_rows()
+
+# extracted official totals
+print(official_totals, n = 52)
+
+# total votes by party and district
+precinct_party_totals <- votes_clean |>
+  filter(
+    GEO_TYPE == "srprec",
+    CDDIST >= 1,
+    CDDIST <= 52,
+    !str_detect(SRPREC, regex("TOT", ignore_case = TRUE))) |>
+  mutate(
+    across(
+      starts_with("CNG"),
+      ~ parse_number(as.character(.x), na = c("", "***")))) |>
+  group_by(CDDIST) |>
+  summarise(
+    DEM_votes = sum(CNGDEM01 + CNGDEM02, na.rm = TRUE),
+    REP_votes = sum(CNGREP01 + CNGREP02, na.rm = TRUE),
+    .groups = "drop")
+
+head(precinct_party_totals, 10)
+
+# Calculate precinct vote totals by party and district
+precinct_party_totals <- votes_clean |>
+  filter(
+    GEO_TYPE == "srprec",
+    CDDIST >= 1,
+    CDDIST <= 52,
+    !str_detect(SRPREC, regex("TOT", ignore_case = TRUE))
+  ) |>
+  mutate(
+    across(
+      starts_with("CNG"),
+      ~ parse_number(as.character(.x), na = c("", "***"))
+    )
+  ) |>
+  group_by(CDDIST) |>
+  summarise(
+    DEM = sum(CNGDEM01, CNGDEM02, na.rm = TRUE),
+    REP = sum(CNGREP01, CNGREP02, na.rm = TRUE),
+    IND = sum(CNGIND01, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Put the official candidate results into a long format
+official_party_totals <- bind_rows(
+  official_totals |>
+    transmute(
+      CDDIST,
+      party = party1,
+      official_votes = official_candidate1
+    ),
+  official_totals |>
+    transmute(
+      CDDIST,
+      party = party2,
+      official_votes = official_candidate2
+    )
+) |>
+  group_by(CDDIST, party) |>
+  summarise(
+    official_votes = sum(official_votes, na.rm = TRUE),
+    .groups = "drop")
+c
+precinct_long <- precinct_party_totals |>
+  pivot_longer(
+    cols = c(DEM, REP, IND),
+    names_to = "party",
+    values_to = "precinct_votes")
+
+# compare precinct totals with official totals
+comparison <- official_party_totals |>
+  left_join(precinct_long, by = c("CDDIST", "party")) |>
+  mutate(
+    difference = precinct_votes - official_votes) |>
+  arrange(CDDIST, party)
+
+# display comparison
+print(comparison, n = 104)
+
+# summarize  differences
+comparison |>
+  summarise(
+    parties_compared = n(),
+    exact_matches = sum(difference == 0, na.rm = TRUE),
+    nonzero_differences = sum(difference != 0, na.rm = TRUE),
+    largest_absolute_difference = max(abs(difference), na.rm = TRUE))
+
+
+# Q2
+
+# Democratic and Republican vote totals
+district_margins <- official_totals |>
+  mutate(
+    DEM_votes = case_when(
+      party1 == "DEM" ~ official_candidate1,
+      party2 == "DEM" ~ official_candidate2,
+      TRUE ~ NA_real_),
+    REP_votes = case_when(
+      party1 == "REP" ~ official_candidate1,
+      party2 == "REP" ~ official_candidate2,
+      TRUE ~ NA_real_)) |>
+  filter(!is.na(DEM_votes), !is.na(REP_votes)) |>
+  mutate(
+    vote_margin = abs(DEM_votes - REP_votes),
+    winner = if_else(
+      DEM_votes > REP_votes,
+      "Democrat",
+      "Republican")) |>
+  arrange(vote_margin)
+
+# 10 closest races
+closest_races <- district_margins |>
+  slice_head(n = 10) |>
+  select(CDDIST, DEM_votes, REP_votes, winner, vote_margin)
+
+print(closest_races, n = 10)
+
+ggplot(closest_races, aes(
+    x = reorder(factor(CDDIST), vote_margin),
+    y = vote_margin)) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "The 10 Closest California Congressional Races in 2024",
+    x = "Congressional District",
+    y = "Vote Margin") +
+  theme_minimal()
+
+# Q3
+# number of each party seats
+seat_counts <- district_margins |>
+  count(winner, name = "seats") |>
+  arrange(desc(seats))
+
+print(seat_counts)
+
+ggplot(seat_counts, aes(x = winner, y = seats)) +
+  geom_col() +
+  labs(
+    title = "California Congressional Seats Won by Party",
+    x = "Winning Party",
+    y = "Number of Seats") +
+  theme_minimal()
+
 ```
 
 ```{r}
 #| label: part-4
 #| include: false
-# Your code here.
+
+district_stats <- district_margins |>
+  mutate(
+    total_two_party_votes = DEM_votes + REP_votes,
+    dem_share = DEM_votes / total_two_party_votes,
+    rep_share = REP_votes / total_two_party_votes
+  )
+print(district_stats)
+
+# summary of seats
+party_summary <- tibble(
+  party = c("Democrat", "Republican"),
+  total_votes = c(
+    sum(district_stats$DEM_votes),
+    sum(district_stats$REP_votes)),
+  seats = c(
+    sum(district_stats$DEM_votes > district_stats$REP_votes),
+    sum(district_stats$REP_votes > district_stats$DEM_votes))) |>
+  mutate(
+    vote_share = total_votes / sum(total_votes),
+    seat_share = seats / sum(seats))
+
+print(party_summary)
+
+# seats won by party
+
+ggplot(party_summary, aes(x = party, y = seats)) +
+  geom_col() +
+  labs(
+    title = "California Congressional Seats by Party",
+    x = "Party",
+    y = "Seats Won") +
+  theme_minimal()
+
+# statewide party share
+
+ggplot(party_summary, aes(x = party, y = vote_share)) +
+  geom_col() +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Statewide Two-Party Vote Share, 2024",
+    x = "Party",
+    y = "Share of Democratic and Republican Votes") +
+  theme_minimal()
+
+# mean-median score
+
+mean_median <- district_stats |>
+  summarise(
+    mean_dem_share = mean(dem_share),
+    median_dem_share = median(dem_share),
+    mean_median_score = mean_dem_share - median_dem_share)
+
+print(mean_median)
+
+ggplot(district_stats, aes(x = dem_share)) +
+  geom_histogram(bins = 10) +
+  labs(
+    title = "Democratic Vote Shares Across Districts",
+    x = "Democratic Vote Share",
+    y = "Number of Districts") +
+  theme_minimal()
+
+
 ```
 
 ```{r}
@@ -81,7 +405,41 @@ example_plot <- ggplot(mpg, aes(x = displ, y = hwy)) +
 #| include: false
 #| cache: true
 #| cache.extra: !expr knitr::knit_code$get("part-2")
-# Your code here.
+
+# import source of shapefiles for district map proposed in AB 604
+ab604 <- st_read("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/AB604")
+
+# import SR precinct shapefiles
+sr_shp <- st_read("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/srprec_state_g24_v01_shp")
+
+# correct geometries and mistakes in SR file
+sr_shp <- sr_shp |>
+  st_transform(3310) |>          # switch to equal area projection first
+  st_set_precision(1) |>         # snap points to 1 m grid
+  st_make_valid() |>             # fix self-intersections/bow-ties
+  st_collection_extract("POLYGON")
+
+# convert coordinates and fix invalid geometries
+ab604 <- ab604 |>
+  st_transform(3310) |>
+  st_make_valid()
+
+# combine pieces belonging to the same precinct
+sr_shp_clean <- sr_shp |>
+  group_by(SRPREC_KEY, SRPREC, COUNTY, ELECTION, PREC_TYPE, FIPS_CODE) |>
+  summarise(geometry = st_union(geometry), .groups = "drop") |>
+  filter(!is.na(SRPREC_KEY))
+
+# join precinct shapes to election results
+sr_data <- sr_shp_clean |>
+  left_join(votes_clean, by = "SRPREC_KEY")
+
+# Check the results
+nrow(sr_data)
+sum(duplicated(sr_data$SRPREC_KEY))
+sum(is.na(sr_data$CNGDEM01))
+
+
 ```
 
 ```{r}
@@ -98,33 +456,107 @@ example_plot <- ggplot(mpg, aes(x = displ, y = hwy)) +
 
 # About the Data {scrolling="true"}
 
-[Your answer here.]
+Prop 50 redrew congressional voting districts in California, using the AB 604 map. This map was drawn by Paul Mitchell, who heads a private firm that was hired by Democrats for the purpose of redrawing congressional districts. Historically, California used census data to redraw the congressional district lines, drawn by the independent California Citizens Redistricting Commission to reduce partisan bias. The California Secretary of State office provides resources about voting information, election results, and more. They use data from the Statewide Database, which has population data about all of the counties in California - it contains geographical data, SV and SR precincts, counties, etc.. It uses SR precincts to analyze election results and pinpoint where redistricting needs to happen. Census blocks are the smallest of geographical area, and many of them can be nested within a precinct. Precincts are nested within counties, and congressional districts can span and cut counties. Some SV precincts are duplicates of others, representing a different data group but still within the same precinct (as in, if someone voted that resides in another state). Limitations mentioned are that some of the precincts are masked for privacy, and one of the counties (Madera) does not match the actual number of votes. The SWDB creates SR precincts by consolidating geographic registration and voting precincts, whereas officials count votes by SV precinct. The database then associates the votes with the SR precincts. So, there may be some discrepencies in the geographical data. 
 
 # Data Cleaning
 
-[Your answer here.]
+To see what I needed to do with my data to clean it, I first looked at the length and width of the dataset, which was 25,245 rows and 76 columns. I then looked at the column types, and if there were any missing values, of which it said there was none. I also looked to see if there were any duplicate rows, and there were none. I also looked to see how many distinct values were in each column and it looked accurate. I then took a summary of all the data and made sure it looked normal, with no outliers. One limitation is the inaccuracy of the county Madera, which may have incomplete results. However, instead of omitting it from my data entirely, I will just make a not of it in my findings. Finally, I removed all the columns that had no values in any of the rows. The final data frame has 56 columns and 25,245 rows
 
 ```{r}
-#| title: "Example: delete this"
-example_plot
+#| title: "Data Cleaning"
+votes
+column_types
+missing_values
+duplicate_values
+distinct_values
+numeric_summary
+votes_clean
 ```
 
 {{< page-code part-2 >}}
 
 # Exploratory Analysis
 
-[Your answer here.]
+Question 1: Do your precinct totals agree with the official district totals?
+No, not all of them. Only 2 districts matched exactly, where there were 96 districts that did not match. The largest discrepency was 526 votes. These discrepancies may be from precinct records with unavailable congressional vote counts (***) or other differences in how the datasets were compiled. Generally, they are similar but not exactly the same.
+
+```{r}
+head(precinct_party_totals, 10)
+```
+
+Question 2: Which congressional districts had the closest races?
+I printed the ten districts with the smallest margins. The smallest margin was district 13, with a difference of 187 votes. There is a steep ramp up, shown by the plot, where the tenth closest race was won by 30,643 votes.
+
+```{r}
+ggplot(closest_races, aes(
+    x = reorder(factor(CDDIST), vote_margin),
+    y = vote_margin)) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "The 10 Closest California Congressional Races in 2024",
+    x = "Congressional District",
+    y = "Vote Margin") +
+  theme_minimal()
+```
+
+Question 3: How many congressional seats did each party win in 2024?
+In 2024, Democrats gained 39 seats and Republicans had 8, with Democrats holding the majority seats by 31 seats.
+
+```{r}
+ggplot(seat_counts, aes(x = winner, y = seats)) +
+  geom_col() +
+  labs(
+    title = "California Congressional Seats Won by Party",
+    x = "Winning Party",
+    y = "Number of Seats") +
+  theme_minimal()
+
+```
 
 {{< page-code part-3 >}}
 
 # Partisan Advantage
 
-[Your answer here.]
+This histogram helps show whether Democratic support was spread relatively evenly across districts or concentrated in certain districts. Districts with higher Democratic vote shares were more favorable to Democratic candidates, while districts with lower shares were more favorable to Republican candidates.
+
+```{r}
+ggplot(party_summary, aes(x = party, y = seats)) +
+  geom_col() +
+  labs(
+    title = "California Congressional Seats by Party",
+    x = "Party",
+    y = "Seats Won") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(party_summary, aes(x = party, y = vote_share)) +
+  geom_col() +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Statewide Two-Party Vote Share, 2024",
+    x = "Party",
+    y = "Share of Democratic and Republican Votes") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(district_stats, aes(x = dem_share)) +
+  geom_histogram(bins = 10) +
+  labs(
+    title = "Democratic Vote Shares Across Districts",
+    x = "Democratic Vote Share",
+    y = "Number of Districts") +
+  theme_minimal()
+```
 
 {{< page-code part-4 >}}
 
-# Re-running the 2024 Election
+# Re-running the 2024 Election: Area-weighted Interpolation
 
-[Your answer here.]
+[how you estimated the 2024 votes in each of the new districts: the approach you chose and the assumption it rests on, the estimated votes for each party in each new district, and a check of whether your allocation kept every vote.]
+
+I used method A, which was area-weighted interpolation. I used the given code to first fix some of the geometries that were inconsistent with the truth. I then loaded the geometries of the proposed congressional map and checked for duplicate keys, and removed the 20 rows that were missing their SRPREC keys, and instead had NA values.
 
 {{< page-code part-5 >}}
