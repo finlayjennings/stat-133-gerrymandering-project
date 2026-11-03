@@ -130,7 +130,7 @@ project_files/ folder, the _extensions/ folder, and data/clean/.
 <div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
 <div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-body html-fill-item html-fill-container">
-<p>[Comparing the actual 2024 congressional election results with the estimated results under the proposed AB 604 map shows how changing district boundaries could affect party representation. The two maps and their corresponding statistics allow us to compare the number of Democratic seats, mean-median scores, and efficiency gaps. However, the AB 604 results are estimates because the area-weighted interpolation method assumes voters are distributed evenly throughout each precinct. Therefore, the results may differ from an actual election conducted under the proposed map.]</p>
+<p>My results comparing the actual 2024 congressional results with the proposed results from the AB 604 data show that Democrats would have gained 3 more congressional seats if the AB 604 map was used, so 46 total. It also shows that the efficiency gap was larger, so there were more wasted votes (because Republicans were less represented). The mean-median score was also higher with the proposed map, so the means is higher than the medians on average, meaning a more partisan skew. One of the Republican votes are missing, which is from the 37th district, where it was actually labelled NPP. Something to note is that we must assume is that all of the voters are distributed evenly throughout each precinct, becuase of the area-interpolation method. So, these results may differ from an actual election under the proposed map.</p>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
     <template>Expand</template>
@@ -138,14 +138,494 @@ project_files/ folder, the _extensions/ folder, and data/clean/.
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
     </span>
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Comparison Table" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Comparison Table
+</span></div></div>
 <div class="card-body html-fill-item html-fill-container">
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 2 × 5
-  map         democratic_seats republican_seats mean_median_score efficiency_gap
-  &lt;chr&gt;                  &lt;int&gt;            &lt;int&gt;             &lt;dbl&gt;          &lt;dbl&gt;
-1 Original 2…               43                8           -0.0101        Inf    
-2 AB 604 map                46                6            0.0276          0.178</code></pre>
+<div class="cell-output-display html-fill-item html-fill-container">
+<div id="hvngzqfekt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;" class="html-fill-item html-fill-container">
+<style>#hvngzqfekt table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#hvngzqfekt thead, #hvngzqfekt tbody, #hvngzqfekt tfoot, #hvngzqfekt tr, #hvngzqfekt td, #hvngzqfekt th {
+  border-style: none;
+}
+
+#hvngzqfekt p {
+  margin: 0;
+  padding: 0;
+}
+
+#hvngzqfekt .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#hvngzqfekt .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#hvngzqfekt .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#hvngzqfekt .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#hvngzqfekt .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#hvngzqfekt .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#hvngzqfekt .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#hvngzqfekt .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#hvngzqfekt .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#hvngzqfekt .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#hvngzqfekt .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#hvngzqfekt .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#hvngzqfekt .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#hvngzqfekt .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#hvngzqfekt .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hvngzqfekt .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#hvngzqfekt .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#hvngzqfekt .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#hvngzqfekt .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hvngzqfekt .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#hvngzqfekt .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hvngzqfekt .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#hvngzqfekt .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hvngzqfekt .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#hvngzqfekt .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#hvngzqfekt .gt_left {
+  text-align: left;
+}
+
+#hvngzqfekt .gt_center {
+  text-align: center;
+}
+
+#hvngzqfekt .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#hvngzqfekt .gt_font_normal {
+  font-weight: normal;
+}
+
+#hvngzqfekt .gt_font_bold {
+  font-weight: bold;
+}
+
+#hvngzqfekt .gt_font_italic {
+  font-style: italic;
+}
+
+#hvngzqfekt .gt_super {
+  font-size: 65%;
+}
+
+#hvngzqfekt .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#hvngzqfekt .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#hvngzqfekt .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#hvngzqfekt .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#hvngzqfekt .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#hvngzqfekt .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#hvngzqfekt .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#hvngzqfekt .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#hvngzqfekt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="5" class="gt_heading gt_title gt_font_normal gt_bottom_border">2024 Election Comparison</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="map" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Map</th>
+<th id="democratic_seats" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Democratic Seats</th>
+<th id="republican_seats" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Republican Seats</th>
+<th id="mean_median_score" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Mean-Median</th>
+<th id="efficiency_gap" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Efficiency Gap</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="map">Original 2024 Map</td>
+<td class="gt_row gt_right" headers="democratic_seats">44</td>
+<td class="gt_row gt_right" headers="republican_seats">8</td>
+<td class="gt_row gt_right" headers="mean_median_score">−0.017</td>
+<td class="gt_row gt_right" headers="efficiency_gap">Inf</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="map">AB 604 Map</td>
+<td class="gt_row gt_right" headers="democratic_seats">46</td>
+<td class="gt_row gt_right" headers="republican_seats">6</td>
+<td class="gt_row gt_right" headers="mean_median_score">0.028</td>
+<td class="gt_row gt_right" headers="efficiency_gap">0.178</td>
+</tr>
+</tbody>
+</table>
+
+</div>
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -156,7 +636,10 @@ project_files/ folder, the _extensions/ folder, and data/clean/.
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
 <div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
 grid-auto-rows: minmax(0, 1fr);">
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="AB 604 Results" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+AB 604 Results
+</span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
 <img src="project_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-dashboard-img-contain">
@@ -171,7 +654,10 @@ grid-auto-rows: minmax(0, 1fr);">
 </div>
 <div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
 grid-auto-rows: minmax(0, 1fr);">
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Congressional Results" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Congressional Results
+</span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
 <img src="project_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-dashboard-img-contain">
@@ -186,7 +672,7 @@ grid-auto-rows: minmax(0, 1fr);">
 </div>
 </div>
 </div>
-<div id="about-the-data" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-scrolling="true" data-orientation="rows" aria-labelledby="tab-about-the-data">
+<div id="about-the-data" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" data-scrolling="true" aria-labelledby="tab-about-the-data">
 <div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content); grid-auto-columns: minmax(0, 1fr);">
 <div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-body html-fill-item html-fill-container">
@@ -201,159 +687,10 @@ grid-auto-rows: minmax(0, 1fr);">
 </div>
 </div>
 <div id="data-cleaning" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-data-cleaning">
-<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, max-content); grid-auto-columns: minmax(0, 1fr);">
 <div class="card html-fill-item html-fill-container bslib-card" data-fill="false" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-body html-fill-item html-fill-container">
-<p>To see what I needed to do with my data to clean it, I first looked at the length and width of the dataset, which was 25,245 rows and 76 columns. I then looked at the column types, and if there were any missing values, of which it said there was none. I also looked to see if there were any duplicate rows, and there were none. I also looked to see how many distinct values were in each column and it looked accurate. I then took a summary of all the data and made sure it looked normal, with no outliers. One limitation is the inaccuracy of the county Madera, which may have incomplete results. However, instead of omitting it from my data entirely, I will just make a not of it in my findings. Finally, I removed all the columns that had no values in any of the rows. The final data frame has 56 columns and 25,245 rows</p>
-</div>
-<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
-    <template>Expand</template>
-    <span class="bslib-full-screen-enter badge rounded-pill">
-        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
-    </span>
-</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Data Cleaning" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
-<div class="card-header"><div class="card-title"><span style="display: inline">
-Data Cleaning
-</span></div></div>
-<div class="card-body html-fill-item html-fill-container">
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 25,245 × 76
-   COUNTY FIPS  SRPREC ELECTION SRPREC_KEY  GEO_TYPE ADDIST CDDIST SDDIST BEDIST
-    &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;       &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
- 1      1 06001 200100 g24      06001200100 srprec       14     12      7      2
- 2      1 06001 200200 g24      06001200200 srprec       14     12      7      2
- 3      1 06001 201400 g24      06001201400 srprec       14     12      7      2
- 4      1 06001 202200 g24      06001202200 srprec       14     12      7      2
- 5      1 06001 202500 g24      06001202500 srprec       14     12      7      2
- 6      1 06001 202620 g24      06001202620 srprec       14     12      7      2
- 7      1 06001 203100 g24      06001203100 srprec       14     12      7      2
- 8      1 06001 203500 g24      06001203500 srprec       14     12      7      2
- 9      1 06001 203800 g24      06001203800 srprec       14     12      7      2
-10      1 06001 203880 g24      06001203880 srprec       14     12      7      2
-# ℹ 25,235 more rows
-# ℹ 66 more variables: TOTREG &lt;dbl&gt;, DEMREG &lt;dbl&gt;, REPREG &lt;dbl&gt;, AIPREG &lt;dbl&gt;,
-#   GRNREG &lt;dbl&gt;, LIBREG &lt;dbl&gt;, NLPREG &lt;dbl&gt;, REFREG &lt;dbl&gt;, DCLREG &lt;dbl&gt;,
-#   MSCREG &lt;dbl&gt;, TOTVOTE &lt;dbl&gt;, DEMVOTE &lt;dbl&gt;, REPVOTE &lt;dbl&gt;, AIPVOTE &lt;dbl&gt;,
-#   GRNVOTE &lt;dbl&gt;, LIBVOTE &lt;dbl&gt;, NLPVOTE &lt;dbl&gt;, REFVOTE &lt;dbl&gt;, DCLVOTE &lt;dbl&gt;,
-#   MSCVOTE &lt;dbl&gt;, PRCVOTE &lt;dbl&gt;, ABSVOTE &lt;dbl&gt;, ASSAIP01 &lt;chr&gt;,
-#   ASSDEM01 &lt;chr&gt;, ASSDEM02 &lt;chr&gt;, ASSREP01 &lt;chr&gt;, ASSREP02 &lt;chr&gt;, …</code></pre>
-</div>
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 76 × 2
-   column     type     
-   &lt;chr&gt;      &lt;chr&gt;    
- 1 COUNTY     numeric  
- 2 FIPS       character
- 3 SRPREC     character
- 4 ELECTION   character
- 5 SRPREC_KEY character
- 6 GEO_TYPE   character
- 7 ADDIST     numeric  
- 8 CDDIST     numeric  
- 9 SDDIST     numeric  
-10 BEDIST     numeric  
-# ℹ 66 more rows</code></pre>
-</div>
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 76 × 3
-   column     missing percent_missing
-   &lt;chr&gt;        &lt;int&gt;           &lt;dbl&gt;
- 1 COUNTY           0               0
- 2 FIPS             0               0
- 3 SRPREC           0               0
- 4 ELECTION         0               0
- 5 SRPREC_KEY       0               0
- 6 GEO_TYPE         0               0
- 7 ADDIST           0               0
- 8 CDDIST           0               0
- 9 SDDIST           0               0
-10 BEDIST           0               0
-# ℹ 66 more rows</code></pre>
-</div>
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 3 × 2
-  measure                                  count
-  &lt;chr&gt;                                    &lt;int&gt;
-1 Total rows                               25245
-2 Duplicate rows                               0
-3 Rows remaining after removing duplicates 25245</code></pre>
-</div>
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 76 × 2
-   column     distinct_values
-   &lt;chr&gt;                &lt;int&gt;
- 1 COUNTY                  58
- 2 FIPS                    58
- 3 SRPREC               24266
- 4 ELECTION                 1
- 5 SRPREC_KEY           25245
- 6 GEO_TYPE                 1
- 7 ADDIST                  81
- 8 CDDIST                  53
- 9 SDDIST                  41
-10 BEDIST                   5
-# ℹ 66 more rows</code></pre>
-</div>
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code>     COUNTY          ADDIST          CDDIST          SDDIST     
- Min.   : 1.00   Min.   : 0.00   Min.   : 0.00   Min.   : 0.00  
- 1st Qu.:19.00   1st Qu.:19.00   1st Qu.:13.00   1st Qu.:10.00  
- Median :33.00   Median :36.00   Median :24.00   Median :19.00  
- Mean   :30.28   Mean   :38.85   Mean   :25.36   Mean   :19.87  
- 3rd Qu.:37.00   3rd Qu.:59.00   3rd Qu.:40.00   3rd Qu.:30.00  
- Max.   :58.00   Max.   :80.00   Max.   :52.00   Max.   :40.00  
-     BEDIST          TOTREG           DEMREG      REPREG      AIPREG 
- Min.   :0.000   Min.   :   0.0   Min.   :0   Min.   :0   Min.   :0  
- 1st Qu.:1.000   1st Qu.:   5.0   1st Qu.:0   1st Qu.:0   1st Qu.:0  
- Median :2.000   Median : 443.0   Median :0   Median :0   Median :0  
- Mean   :2.371   Mean   : 894.5   Mean   :0   Mean   :0   Mean   :0  
- 3rd Qu.:4.000   3rd Qu.:1424.0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0  
- Max.   :4.000   Max.   :8621.0   Max.   :0   Max.   :0   Max.   :0  
-     GRNREG      LIBREG      NLPREG      REFREG      DCLREG      MSCREG 
- Min.   :0   Min.   :0   Min.   :0   Min.   :0   Min.   :0   Min.   :0  
- 1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0  
- Median :0   Median :0   Median :0   Median :0   Median :0   Median :0  
- Mean   :0   Mean   :0   Mean   :0   Mean   :0   Mean   :0   Mean   :0  
- 3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0  
- Max.   :0   Max.   :0   Max.   :0   Max.   :0   Max.   :0   Max.   :0  
-    TOTVOTE          DEMVOTE     REPVOTE     AIPVOTE     GRNVOTE     LIBVOTE 
- Min.   :   0.0   Min.   :0   Min.   :0   Min.   :0   Min.   :0   Min.   :0  
- 1st Qu.:   3.0   1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0  
- Median : 308.0   Median :0   Median :0   Median :0   Median :0   Median :0  
- Mean   : 639.4   Mean   :0   Mean   :0   Mean   :0   Mean   :0   Mean   :0  
- 3rd Qu.:1032.0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0  
- Max.   :6891.0   Max.   :0   Max.   :0   Max.   :0   Max.   :0   Max.   :0  
-    NLPVOTE     REFVOTE     DCLVOTE     MSCVOTE     PRCVOTE     ABSVOTE 
- Min.   :0   Min.   :0   Min.   :0   Min.   :0   Min.   :0   Min.   :0  
- 1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0   1st Qu.:0  
- Median :0   Median :0   Median :0   Median :0   Median :0   Median :0  
- Mean   :0   Mean   :0   Mean   :0   Mean   :0   Mean   :0   Mean   :0  
- 3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0   3rd Qu.:0  
- Max.   :0   Max.   :0   Max.   :0   Max.   :0   Max.   :0   Max.   :0  </code></pre>
-</div>
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 25,245 × 56
-   COUNTY FIPS  SRPREC ELECTION SRPREC_KEY  GEO_TYPE ADDIST CDDIST SDDIST BEDIST
-    &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;       &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
- 1      1 06001 200100 g24      06001200100 srprec       14     12      7      2
- 2      1 06001 200200 g24      06001200200 srprec       14     12      7      2
- 3      1 06001 201400 g24      06001201400 srprec       14     12      7      2
- 4      1 06001 202200 g24      06001202200 srprec       14     12      7      2
- 5      1 06001 202500 g24      06001202500 srprec       14     12      7      2
- 6      1 06001 202620 g24      06001202620 srprec       14     12      7      2
- 7      1 06001 203100 g24      06001203100 srprec       14     12      7      2
- 8      1 06001 203500 g24      06001203500 srprec       14     12      7      2
- 9      1 06001 203800 g24      06001203800 srprec       14     12      7      2
-10      1 06001 203880 g24      06001203880 srprec       14     12      7      2
-# ℹ 25,235 more rows
-# ℹ 46 more variables: TOTREG &lt;dbl&gt;, TOTVOTE &lt;dbl&gt;, ASSAIP01 &lt;chr&gt;,
-#   ASSDEM01 &lt;chr&gt;, ASSDEM02 &lt;chr&gt;, ASSREP01 &lt;chr&gt;, ASSREP02 &lt;chr&gt;,
-#   CNGDEM01 &lt;chr&gt;, CNGDEM02 &lt;chr&gt;, CNGIND01 &lt;chr&gt;, CNGREP01 &lt;chr&gt;,
-#   CNGREP02 &lt;chr&gt;, PRSAIP01 &lt;chr&gt;, PRSDEM01 &lt;chr&gt;, PRSGRN01 &lt;chr&gt;,
-#   PRSLIB01 &lt;chr&gt;, PRSPAF01 &lt;chr&gt;, PRSREP01 &lt;chr&gt;, PR_2_N &lt;chr&gt;, PR_2_Y &lt;chr&gt;,
-#   PR_32_N &lt;chr&gt;, PR_32_Y &lt;chr&gt;, PR_33_N &lt;chr&gt;, PR_33_Y &lt;chr&gt;, …</code></pre>
-</div>
+<p>To see what I needed to do with my data to clean it, I first looked at the length and width of the dataset, which was 25,245 rows and 76 columns. I then looked at the column types, and if there were any missing values, of which it said there was none. I also looked to see if there were any duplicate rows, and there were none. I also looked to see how many distinct values were in each column and it looked accurate. I then took a summary of all the data and made sure it looked normal, with no outliers. One limitation is the inaccuracy of the county Madera, which may have incomplete results. However, instead of omitting it from my data entirely, I will just make a not of it in my findings. Finally, I removed all the columns that had no values in any of the rows (i.e.&nbsp;all zeros, NA, or ***). The final data frame has 56 columns and 25,245 rows</p>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
     <template>Expand</template>
@@ -375,22 +712,536 @@ Data Cleaning
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
     </span>
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Do my precinct totals agree with the official district totals?" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Do my precinct totals agree with the official district totals?
+</span></div></div>
 <div class="card-body html-fill-item html-fill-container">
-<div class="cell-output cell-output-stdout html-fill-item html-fill-container">
-<pre><code># A tibble: 10 × 4
-   CDDIST    DEM    REP   IND
-    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
- 1      1 110615 208536     0
- 2      2 272703 106612     0
- 3      3 188020 234094     0
- 4      4 227586 114854     0
- 5      5 140896 227591     0
- 6      6 165403 121646     0
- 7      7 197413  98328     0
- 8      8 201851  70982     0
- 9      9 130139 121119     0
-10     10 242122 122039     0</code></pre>
+<div class="cell-output-display html-fill-item html-fill-container">
+<div id="dglptzsysk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;" class="html-fill-item html-fill-container">
+<style>#dglptzsysk table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#dglptzsysk thead, #dglptzsysk tbody, #dglptzsysk tfoot, #dglptzsysk tr, #dglptzsysk td, #dglptzsysk th {
+  border-style: none;
+}
+
+#dglptzsysk p {
+  margin: 0;
+  padding: 0;
+}
+
+#dglptzsysk .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#dglptzsysk .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#dglptzsysk .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#dglptzsysk .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#dglptzsysk .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#dglptzsysk .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#dglptzsysk .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#dglptzsysk .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#dglptzsysk .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#dglptzsysk .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#dglptzsysk .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#dglptzsysk .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#dglptzsysk .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#dglptzsysk .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#dglptzsysk .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dglptzsysk .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#dglptzsysk .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#dglptzsysk .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#dglptzsysk .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dglptzsysk .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#dglptzsysk .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dglptzsysk .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#dglptzsysk .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dglptzsysk .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dglptzsysk .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dglptzsysk .gt_left {
+  text-align: left;
+}
+
+#dglptzsysk .gt_center {
+  text-align: center;
+}
+
+#dglptzsysk .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#dglptzsysk .gt_font_normal {
+  font-weight: normal;
+}
+
+#dglptzsysk .gt_font_bold {
+  font-weight: bold;
+}
+
+#dglptzsysk .gt_font_italic {
+  font-style: italic;
+}
+
+#dglptzsysk .gt_super {
+  font-size: 65%;
+}
+
+#dglptzsysk .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#dglptzsysk .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#dglptzsysk .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#dglptzsysk .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#dglptzsysk .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#dglptzsysk .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#dglptzsysk .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#dglptzsysk .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#dglptzsysk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="CDDIST" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">CDDIST</th>
+<th id="dem" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">dem</th>
+<th id="rep" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">rep</th>
+<th id="ind" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">ind</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="CDDIST">1</td>
+<td class="gt_row gt_right" headers="dem">110615</td>
+<td class="gt_row gt_right" headers="rep">208536</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="CDDIST">2</td>
+<td class="gt_row gt_right" headers="dem">272703</td>
+<td class="gt_row gt_right" headers="rep">106612</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="CDDIST">3</td>
+<td class="gt_row gt_right" headers="dem">188020</td>
+<td class="gt_row gt_right" headers="rep">234094</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="CDDIST">4</td>
+<td class="gt_row gt_right" headers="dem">227586</td>
+<td class="gt_row gt_right" headers="rep">114854</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="CDDIST">5</td>
+<td class="gt_row gt_right" headers="dem">140896</td>
+<td class="gt_row gt_right" headers="rep">227591</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="CDDIST">6</td>
+<td class="gt_row gt_right" headers="dem">165403</td>
+<td class="gt_row gt_right" headers="rep">121646</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="CDDIST">7</td>
+<td class="gt_row gt_right" headers="dem">197413</td>
+<td class="gt_row gt_right" headers="rep">98328</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="CDDIST">8</td>
+<td class="gt_row gt_right" headers="dem">201851</td>
+<td class="gt_row gt_right" headers="rep">70982</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_right" headers="CDDIST">9</td>
+<td class="gt_row gt_right" headers="dem">130139</td>
+<td class="gt_row gt_right" headers="rep">121119</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="CDDIST">10</td>
+<td class="gt_row gt_right" headers="dem">242122</td>
+<td class="gt_row gt_right" headers="rep">122039</td>
+<td class="gt_row gt_right" headers="ind">0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -409,10 +1260,13 @@ Data Cleaning
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
     </span>
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Which congressional districts had the closest races?" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Which congressional districts had the closest races?
+</span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
-<img src="project_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-dashboard-img-contain">
+<img src="project_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-dashboard-img-contain">
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -431,10 +1285,13 @@ Data Cleaning
         <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
     </span>
 </bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="How many congressional seats did each party win in 2024?" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+How many congressional seats did each party win in 2024?
+</span></div></div>
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
-<img src="project_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-dashboard-img-contain">
+<img src="project_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-dashboard-img-contain">
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -460,6 +1317,18 @@ Data Cleaning
 <div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
+<img src="project_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-dashboard-img-contain">
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
 <img src="project_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-dashboard-img-contain">
 </div>
 </div>
@@ -473,18 +1342,6 @@ Data Cleaning
 <div class="card-body html-fill-item html-fill-container">
 <div class="cell-output-display html-fill-item html-fill-container">
 <img src="project_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-dashboard-img-contain">
-</div>
-</div>
-<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
-    <template>Expand</template>
-    <span class="bslib-full-screen-enter badge rounded-pill">
-        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
-    </span>
-</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
-<div class="card cell html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
-<div class="card-body html-fill-item html-fill-container">
-<div class="cell-output-display html-fill-item html-fill-container">
-<img src="project_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid quarto-dashboard-img-contain">
 </div>
 </div>
 <bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
@@ -916,10 +1773,10 @@ Data Cleaning
   });
   </script>
 </div> <!-- /container fluid -->
-<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-1-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-1-1-cb1-1\"><a href=\"#page-code-1-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>congressional_data_2024 <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/tl_2024_06_cd119&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-2\"><a href=\"#page-code-1-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-3\"><a href=\"#page-code-1-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># mean-median scores<\/span><\/span>\n<span id=\"page-code-1-1-cb1-4\"><a href=\"#page-code-1-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># AB 604 map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-5\"><a href=\"#page-code-1-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab_mean_median_score <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">mean<\/span>(district_results<span class=\"sc\">$<\/span>dem_share) <span class=\"sc\">-<\/span> <span class=\"fu\">median<\/span>(district_results<span class=\"sc\">$<\/span>dem_share)<\/span>\n<span id=\"page-code-1-1-cb1-6\"><a href=\"#page-code-1-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-7\"><a href=\"#page-code-1-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># original 2024 map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-8\"><a href=\"#page-code-1-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_results <span class=\"ot\">&lt;-<\/span> official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-9\"><a href=\"#page-code-1-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-10\"><a href=\"#page-code-1-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem =<\/span> <span class=\"fu\">if_else<\/span>(party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;DEM&quot;<\/span>, official_candidate1, official_candidate2),<\/span>\n<span id=\"page-code-1-1-cb1-11\"><a href=\"#page-code-1-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep =<\/span> <span class=\"fu\">if_else<\/span>(party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;REP&quot;<\/span>, official_candidate1, official_candidate2),<\/span>\n<span id=\"page-code-1-1-cb1-12\"><a href=\"#page-code-1-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_share =<\/span> dem <span class=\"sc\">/<\/span> (dem <span class=\"sc\">+<\/span> rep),<\/span>\n<span id=\"page-code-1-1-cb1-13\"><a href=\"#page-code-1-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">winner =<\/span> <span class=\"fu\">if_else<\/span>(dem <span class=\"sc\">&gt;<\/span> rep, <span class=\"st\">&quot;Democrat&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span>))<\/span>\n<span id=\"page-code-1-1-cb1-14\"><a href=\"#page-code-1-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-15\"><a href=\"#page-code-1-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_mean_median_score <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">mean<\/span>(original_results<span class=\"sc\">$<\/span>dem_share) <span class=\"sc\">-<\/span> <span class=\"fu\">median<\/span>(original_results<span class=\"sc\">$<\/span>dem_share)<\/span>\n<span id=\"page-code-1-1-cb1-16\"><a href=\"#page-code-1-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-17\"><a href=\"#page-code-1-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># wasted votes for AB 604<\/span><\/span>\n<span id=\"page-code-1-1-cb1-18\"><a href=\"#page-code-1-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_results <span class=\"ot\">&lt;-<\/span> district_results <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-19\"><a href=\"#page-code-1-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">dem_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>, dem_votes <span class=\"sc\">-<\/span> (dem_votes <span class=\"sc\">+<\/span> rep_votes) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, dem_votes),<\/span>\n<span id=\"page-code-1-1-cb1-20\"><a href=\"#page-code-1-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>, rep_votes <span class=\"sc\">-<\/span> (dem_votes <span class=\"sc\">+<\/span> rep_votes) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, rep_votes))<\/span>\n<span id=\"page-code-1-1-cb1-21\"><a href=\"#page-code-1-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-22\"><a href=\"#page-code-1-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># efficiency gap for AB 604<\/span><\/span>\n<span id=\"page-code-1-1-cb1-23\"><a href=\"#page-code-1-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab_efficiency_gap <span class=\"ot\">&lt;-<\/span> (<span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>rep_wasted) <span class=\"sc\">-<\/span> <span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>dem_wasted)) <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>dem_votes <span class=\"sc\">+<\/span> district_results<span class=\"sc\">$<\/span>rep_votes)<\/span>\n<span id=\"page-code-1-1-cb1-24\"><a href=\"#page-code-1-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-25\"><a href=\"#page-code-1-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-26\"><a href=\"#page-code-1-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># wasted votes for original map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-27\"><a href=\"#page-code-1-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_results <span class=\"ot\">&lt;-<\/span> original_results <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-28\"><a href=\"#page-code-1-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">dem_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>, dem <span class=\"sc\">-<\/span> (dem <span class=\"sc\">+<\/span> rep) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, dem),<\/span>\n<span id=\"page-code-1-1-cb1-29\"><a href=\"#page-code-1-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>, rep <span class=\"sc\">-<\/span> (dem <span class=\"sc\">+<\/span> rep) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, rep))<\/span>\n<span id=\"page-code-1-1-cb1-30\"><a href=\"#page-code-1-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-31\"><a href=\"#page-code-1-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># efficiency gap for original map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-32\"><a href=\"#page-code-1-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_efficiency_gap <span class=\"ot\">&lt;-<\/span> (<span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>rep_wasted) <span class=\"sc\">-<\/span> <span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>dem_wasted)) <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>DEM <span class=\"sc\">+<\/span> original_results<span class=\"sc\">$<\/span>REP)<\/span>\n<span id=\"page-code-1-1-cb1-33\"><a href=\"#page-code-1-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-34\"><a href=\"#page-code-1-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab604_results <span class=\"ot\">&lt;-<\/span> ab604 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-35\"><a href=\"#page-code-1-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(district_results, <span class=\"at\">by =<\/span> <span class=\"st\">&quot;DISTRICT&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-36\"><a href=\"#page-code-1-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-37\"><a href=\"#page-code-1-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># AB 604 results<\/span><\/span>\n<span id=\"page-code-1-1-cb1-38\"><a href=\"#page-code-1-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(ab604_results) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-39\"><a href=\"#page-code-1-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_sf<\/span>(<span class=\"fu\">aes<\/span>(<span class=\"at\">fill =<\/span> winner), <span class=\"at\">color =<\/span> <span class=\"st\">&quot;white&quot;<\/span>, <span class=\"at\">linewidth =<\/span> <span class=\"fl\">0.2<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-40\"><a href=\"#page-code-1-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">scale_fill_manual<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-41\"><a href=\"#page-code-1-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">values =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;blue&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;red&quot;<\/span>),<\/span>\n<span id=\"page-code-1-1-cb1-42\"><a href=\"#page-code-1-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">na.value =<\/span> <span class=\"st\">&quot;grey80&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-43\"><a href=\"#page-code-1-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-44\"><a href=\"#page-code-1-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;Estimated 2024 Results Under AB 604&quot;<\/span>,<\/span>\n<span id=\"page-code-1-1-cb1-45\"><a href=\"#page-code-1-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">fill =<\/span> <span class=\"st\">&quot;Winning Party&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-46\"><a href=\"#page-code-1-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span>\n<span id=\"page-code-1-1-cb1-47\"><a href=\"#page-code-1-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-48\"><a href=\"#page-code-1-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># actual results<\/span><\/span>\n<span id=\"page-code-1-1-cb1-49\"><a href=\"#page-code-1-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>congressional_results <span class=\"ot\">&lt;-<\/span> congressional_data_2024 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-50\"><a href=\"#page-code-1-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">CDDIST =<\/span> <span class=\"fu\">as.numeric<\/span>(CD119FP)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-51\"><a href=\"#page-code-1-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(original_results, <span class=\"at\">by =<\/span> <span class=\"st\">&quot;CDDIST&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-52\"><a href=\"#page-code-1-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-53\"><a href=\"#page-code-1-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(congressional_results) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-54\"><a href=\"#page-code-1-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_sf<\/span>(<span class=\"fu\">aes<\/span>(<span class=\"at\">fill =<\/span> winner), <span class=\"at\">color =<\/span> <span class=\"st\">&quot;white&quot;<\/span>, <span class=\"at\">linewidth =<\/span> <span class=\"fl\">0.2<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-55\"><a href=\"#page-code-1-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">scale_fill_manual<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-56\"><a href=\"#page-code-1-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">values =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;blue&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span> <span class=\"ot\">=<\/span> <span class=\"st\">&quot;red&quot;<\/span>),<\/span>\n<span id=\"page-code-1-1-cb1-57\"><a href=\"#page-code-1-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">na.value =<\/span> <span class=\"st\">&quot;grey80&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-58\"><a href=\"#page-code-1-1-cb1-58\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-59\"><a href=\"#page-code-1-1-cb1-59\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;Actual 2024 Congressional Results&quot;<\/span>,<\/span>\n<span id=\"page-code-1-1-cb1-60\"><a href=\"#page-code-1-1-cb1-60\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">fill =<\/span> <span class=\"st\">&quot;Winning Party&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-1-1-cb1-61\"><a href=\"#page-code-1-1-cb1-61\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span><\/code><\/pre><\/div>","label":"part-6"}],"page":"Results"}</script>
-<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-2-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-2-1-cb1-1\"><a href=\"#page-code-2-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>votes_raw_data <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_csv<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/state_g24_sov_data_by_g24_srprec.csv&quot;<\/span>, <span class=\"at\">show_col_types =<\/span> <span class=\"cn\">FALSE<\/span>)<\/span>\n<span id=\"page-code-2-1-cb1-2\"><a href=\"#page-code-2-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-3\"><a href=\"#page-code-2-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>votes <span class=\"ot\">&lt;-<\/span> votes_raw_data<\/span>\n<span id=\"page-code-2-1-cb1-4\"><a href=\"#page-code-2-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-5\"><a href=\"#page-code-2-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># 25,245 rows<\/span><\/span>\n<span id=\"page-code-2-1-cb1-6\"><a href=\"#page-code-2-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># 76 columns<\/span><\/span>\n<span id=\"page-code-2-1-cb1-7\"><a href=\"#page-code-2-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-8\"><a href=\"#page-code-2-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># col types<\/span><\/span>\n<span id=\"page-code-2-1-cb1-9\"><a href=\"#page-code-2-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>column_types <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<span class=\"at\">column =<\/span> <span class=\"fu\">names<\/span>(votes), <span class=\"at\">type =<\/span> <span class=\"fu\">sapply<\/span>(votes, \\(x) <span class=\"fu\">class<\/span>(x)[<span class=\"dv\">1<\/span>]))<\/span>\n<span id=\"page-code-2-1-cb1-10\"><a href=\"#page-code-2-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-11\"><a href=\"#page-code-2-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># missing values<\/span><\/span>\n<span id=\"page-code-2-1-cb1-12\"><a href=\"#page-code-2-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>missing_values <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<span class=\"at\">column =<\/span> <span class=\"fu\">names<\/span>(votes),<\/span>\n<span id=\"page-code-2-1-cb1-13\"><a href=\"#page-code-2-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">missing =<\/span> <span class=\"fu\">sapply<\/span>(votes, \\(x) <span class=\"fu\">sum<\/span>(<span class=\"fu\">is.na<\/span>(x))),<\/span>\n<span id=\"page-code-2-1-cb1-14\"><a href=\"#page-code-2-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">percent_missing =<\/span> <span class=\"fu\">round<\/span>(<span class=\"fu\">sapply<\/span>(votes, \\(x) <span class=\"fu\">mean<\/span>(<span class=\"fu\">is.na<\/span>(x)) <span class=\"sc\">*<\/span> <span class=\"dv\">100<\/span>), <span class=\"dv\">2<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-15\"><a href=\"#page-code-2-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(<span class=\"fu\">desc<\/span>(missing))<\/span>\n<span id=\"page-code-2-1-cb1-16\"><a href=\"#page-code-2-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-17\"><a href=\"#page-code-2-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># duplicate rows<\/span><\/span>\n<span id=\"page-code-2-1-cb1-18\"><a href=\"#page-code-2-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>duplicate_values <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-2-1-cb1-19\"><a href=\"#page-code-2-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">measure =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Total rows&quot;<\/span>,<\/span>\n<span id=\"page-code-2-1-cb1-20\"><a href=\"#page-code-2-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"st\">&quot;Duplicate rows&quot;<\/span>,<\/span>\n<span id=\"page-code-2-1-cb1-21\"><a href=\"#page-code-2-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"st\">&quot;Rows remaining after removing duplicates&quot;<\/span>),<\/span>\n<span id=\"page-code-2-1-cb1-22\"><a href=\"#page-code-2-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">count =<\/span> <span class=\"fu\">c<\/span>(<span class=\"fu\">nrow<\/span>(votes), <span class=\"fu\">sum<\/span>(<span class=\"fu\">duplicated<\/span>(votes)), <span class=\"fu\">nrow<\/span>(<span class=\"fu\">distinct<\/span>(votes))))<\/span>\n<span id=\"page-code-2-1-cb1-23\"><a href=\"#page-code-2-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-24\"><a href=\"#page-code-2-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># distinct values in each col<\/span><\/span>\n<span id=\"page-code-2-1-cb1-25\"><a href=\"#page-code-2-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>distinct_values <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-2-1-cb1-26\"><a href=\"#page-code-2-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">column =<\/span> <span class=\"fu\">names<\/span>(votes),<\/span>\n<span id=\"page-code-2-1-cb1-27\"><a href=\"#page-code-2-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">distinct_values =<\/span> <span class=\"fu\">sapply<\/span>(votes, n_distinct))<\/span>\n<span id=\"page-code-2-1-cb1-28\"><a href=\"#page-code-2-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-29\"><a href=\"#page-code-2-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># summary of data<\/span><\/span>\n<span id=\"page-code-2-1-cb1-30\"><a href=\"#page-code-2-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>numeric_summary <span class=\"ot\">&lt;-<\/span> votes <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-31\"><a href=\"#page-code-2-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(<span class=\"fu\">where<\/span>(is.numeric)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-32\"><a href=\"#page-code-2-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summary<\/span>()<\/span>\n<span id=\"page-code-2-1-cb1-33\"><a href=\"#page-code-2-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-34\"><a href=\"#page-code-2-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># removed columns with 0 values in all rows<\/span><\/span>\n<span id=\"page-code-2-1-cb1-35\"><a href=\"#page-code-2-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>votes_clean <span class=\"ot\">&lt;-<\/span> votes <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-36\"><a href=\"#page-code-2-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(<span class=\"fu\">where<\/span>(<span class=\"sc\">~<\/span> <span class=\"sc\">!<\/span><span class=\"fu\">all<\/span>(.x <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">FALSE<\/span>)))<\/span><\/code><\/pre><\/div>","label":"part-2"}],"page":"Data Cleaning"}</script>
-<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-3-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-3-1-cb1-1\"><a href=\"#page-code-3-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>candidates <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_csv<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-candidates-by-district.csv&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-2\"><a href=\"#page-code-3-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_data <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_excel<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-3\"><a href=\"#page-code-3-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-4\"><a href=\"#page-code-3-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Q1<\/span><\/span>\n<span id=\"page-code-3-1-cb1-5\"><a href=\"#page-code-3-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>congressional_votes <span class=\"ot\">&lt;-<\/span> votes_clean <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-6\"><a href=\"#page-code-3-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<span class=\"sc\">!<\/span><span class=\"fu\">str_detect<\/span>(SRPREC, <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;TOT&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-7\"><a href=\"#page-code-3-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">starts_with<\/span>(<span class=\"st\">&quot;CNG&quot;<\/span>), <span class=\"sc\">~<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(.x), <span class=\"at\">na =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;&quot;<\/span>, <span class=\"st\">&quot;***&quot;<\/span>)))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-8\"><a href=\"#page-code-3-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(CDDIST) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-9\"><a href=\"#page-code-3-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">starts_with<\/span>(<span class=\"st\">&quot;CNG&quot;<\/span>), <span class=\"sc\">~<\/span> <span class=\"fu\">sum<\/span>(.x, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>)), <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-10\"><a href=\"#page-code-3-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-11\"><a href=\"#page-code-3-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Read official district results<\/span><\/span>\n<span id=\"page-code-3-1-cb1-12\"><a href=\"#page-code-3-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_raw <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_excel<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-13\"><a href=\"#page-code-3-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx&quot;<\/span>, <span class=\"at\">col_names =<\/span> <span class=\"cn\">FALSE<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-14\"><a href=\"#page-code-3-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-15\"><a href=\"#page-code-3-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># congressional district sections<\/span><\/span>\n<span id=\"page-code-3-1-cb1-16\"><a href=\"#page-code-3-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_rows <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">which<\/span>(<span class=\"fu\">str_detect<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-17\"><a href=\"#page-code-3-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(official_raw[[<span class=\"dv\">1<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-18\"><a href=\"#page-code-3-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;Congressional District&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)))<\/span>\n<span id=\"page-code-3-1-cb1-19\"><a href=\"#page-code-3-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-20\"><a href=\"#page-code-3-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># official candidate votes and party labels<\/span><\/span>\n<span id=\"page-code-3-1-cb1-21\"><a href=\"#page-code-3-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_totals <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">lapply<\/span>(district_rows, <span class=\"cf\">function<\/span>(i) {<\/span>\n<span id=\"page-code-3-1-cb1-22\"><a href=\"#page-code-3-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  district_number <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(official_raw[[<span class=\"dv\">1<\/span>]][i]))<\/span>\n<span id=\"page-code-3-1-cb1-23\"><a href=\"#page-code-3-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  next_district <span class=\"ot\">&lt;-<\/span> district_rows[district_rows <span class=\"sc\">&gt;<\/span> i]<\/span>\n<span id=\"page-code-3-1-cb1-24\"><a href=\"#page-code-3-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  end_row <span class=\"ot\">&lt;-<\/span> <span class=\"cf\">if<\/span> (<span class=\"fu\">length<\/span>(next_district) <span class=\"sc\">&gt;<\/span> <span class=\"dv\">0<\/span>) next_district[<span class=\"dv\">1<\/span>] <span class=\"sc\">-<\/span> <span class=\"dv\">1<\/span> <span class=\"cf\">else<\/span> <span class=\"fu\">nrow<\/span>(official_raw)<\/span>\n<span id=\"page-code-3-1-cb1-25\"><a href=\"#page-code-3-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  section <span class=\"ot\">&lt;-<\/span> official_raw[i<span class=\"sc\">:<\/span>end_row, ]<\/span>\n<span id=\"page-code-3-1-cb1-26\"><a href=\"#page-code-3-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-27\"><a href=\"#page-code-3-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  total_row <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">which<\/span>(<span class=\"fu\">str_detect<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-28\"><a href=\"#page-code-3-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">1<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-29\"><a href=\"#page-code-3-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;^District Totals$&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)))<\/span>\n<span id=\"page-code-3-1-cb1-30\"><a href=\"#page-code-3-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-31\"><a href=\"#page-code-3-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  candidate_rows <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">which<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-32\"><a href=\"#page-code-3-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">str_detect<\/span>(<span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">2<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>), <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;DEM|REP|IND&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)) <span class=\"sc\">&amp;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-33\"><a href=\"#page-code-3-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">str_detect<\/span>(<span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">3<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>), <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;DEM|REP|IND&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)))<\/span>\n<span id=\"page-code-3-1-cb1-34\"><a href=\"#page-code-3-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-35\"><a href=\"#page-code-3-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"cf\">if<\/span> (<span class=\"fu\">length<\/span>(total_row) <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span> <span class=\"sc\">||<\/span> <span class=\"fu\">length<\/span>(candidate_rows) <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>) <span class=\"fu\">return<\/span>(<span class=\"cn\">NULL<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-36\"><a href=\"#page-code-3-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-37\"><a href=\"#page-code-3-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-38\"><a href=\"#page-code-3-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">CDDIST =<\/span> district_number,<\/span>\n<span id=\"page-code-3-1-cb1-39\"><a href=\"#page-code-3-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">official_candidate1 =<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">2<\/span>]][total_row[<span class=\"dv\">1<\/span>]])),<\/span>\n<span id=\"page-code-3-1-cb1-40\"><a href=\"#page-code-3-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">official_candidate2 =<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">3<\/span>]][total_row[<span class=\"dv\">1<\/span>]])),<\/span>\n<span id=\"page-code-3-1-cb1-41\"><a href=\"#page-code-3-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">party1 =<\/span> <span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">2<\/span>]][candidate_rows[<span class=\"dv\">1<\/span>]]),<\/span>\n<span id=\"page-code-3-1-cb1-42\"><a href=\"#page-code-3-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">party2 =<\/span> <span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">3<\/span>]][candidate_rows[<span class=\"dv\">1<\/span>]]))}) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-43\"><a href=\"#page-code-3-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">bind_rows<\/span>()<\/span>\n<span id=\"page-code-3-1-cb1-44\"><a href=\"#page-code-3-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-45\"><a href=\"#page-code-3-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># precinct vote totals by party and district<\/span><\/span>\n<span id=\"page-code-3-1-cb1-46\"><a href=\"#page-code-3-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>precinct_party_totals <span class=\"ot\">&lt;-<\/span> votes_clean <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-47\"><a href=\"#page-code-3-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-48\"><a href=\"#page-code-3-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    GEO_TYPE <span class=\"sc\">==<\/span> <span class=\"st\">&quot;srprec&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-49\"><a href=\"#page-code-3-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    CDDIST <span class=\"sc\">&gt;=<\/span> <span class=\"dv\">1<\/span>, CDDIST <span class=\"sc\">&lt;=<\/span> <span class=\"dv\">52<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-50\"><a href=\"#page-code-3-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"sc\">!<\/span><span class=\"fu\">str_detect<\/span>(SRPREC, <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;TOT&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-51\"><a href=\"#page-code-3-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">starts_with<\/span>(<span class=\"st\">&quot;CNG&quot;<\/span>), <span class=\"sc\">~<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(.x), <span class=\"at\">na =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;&quot;<\/span>, <span class=\"st\">&quot;***&quot;<\/span>)))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-52\"><a href=\"#page-code-3-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(CDDIST) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-53\"><a href=\"#page-code-3-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-54\"><a href=\"#page-code-3-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">DEM =<\/span> <span class=\"fu\">sum<\/span>(CNGDEM01, CNGDEM02, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-55\"><a href=\"#page-code-3-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">REP =<\/span> <span class=\"fu\">sum<\/span>(CNGREP01, CNGREP02, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-56\"><a href=\"#page-code-3-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">IND =<\/span> <span class=\"fu\">sum<\/span>(CNGIND01, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-57\"><a href=\"#page-code-3-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-58\"><a href=\"#page-code-3-1-cb1-58\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-59\"><a href=\"#page-code-3-1-cb1-59\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># official results in long format<\/span><\/span>\n<span id=\"page-code-3-1-cb1-60\"><a href=\"#page-code-3-1-cb1-60\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_party_totals <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">bind_rows<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-61\"><a href=\"#page-code-3-1-cb1-61\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-62\"><a href=\"#page-code-3-1-cb1-62\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">transmute<\/span>(CDDIST, <span class=\"at\">party =<\/span> party1, <span class=\"at\">official_votes =<\/span> official_candidate1),<\/span>\n<span id=\"page-code-3-1-cb1-63\"><a href=\"#page-code-3-1-cb1-63\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-64\"><a href=\"#page-code-3-1-cb1-64\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">transmute<\/span>(CDDIST, <span class=\"at\">party =<\/span> party2, <span class=\"at\">official_votes =<\/span> official_candidate2)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-65\"><a href=\"#page-code-3-1-cb1-65\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(CDDIST, party) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-66\"><a href=\"#page-code-3-1-cb1-66\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"at\">official_votes =<\/span> <span class=\"fu\">sum<\/span>(official_votes, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>), <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-67\"><a href=\"#page-code-3-1-cb1-67\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-68\"><a href=\"#page-code-3-1-cb1-68\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># precinct results in long format<\/span><\/span>\n<span id=\"page-code-3-1-cb1-69\"><a href=\"#page-code-3-1-cb1-69\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>precinct_long <span class=\"ot\">&lt;-<\/span> precinct_party_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-70\"><a href=\"#page-code-3-1-cb1-70\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">pivot_longer<\/span>(<span class=\"fu\">c<\/span>(DEM, REP, IND), <span class=\"at\">names_to =<\/span> <span class=\"st\">&quot;party&quot;<\/span>, <span class=\"at\">values_to =<\/span> <span class=\"st\">&quot;precinct_votes&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-71\"><a href=\"#page-code-3-1-cb1-71\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-72\"><a href=\"#page-code-3-1-cb1-72\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># compare precinct totals with official totals<\/span><\/span>\n<span id=\"page-code-3-1-cb1-73\"><a href=\"#page-code-3-1-cb1-73\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>comparison <span class=\"ot\">&lt;-<\/span> official_party_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-74\"><a href=\"#page-code-3-1-cb1-74\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(precinct_long, <span class=\"at\">by =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;CDDIST&quot;<\/span>, <span class=\"st\">&quot;party&quot;<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-75\"><a href=\"#page-code-3-1-cb1-75\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">difference =<\/span> precinct_votes <span class=\"sc\">-<\/span> official_votes) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-76\"><a href=\"#page-code-3-1-cb1-76\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(CDDIST, party)<\/span>\n<span id=\"page-code-3-1-cb1-77\"><a href=\"#page-code-3-1-cb1-77\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-78\"><a href=\"#page-code-3-1-cb1-78\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(comparison, <span class=\"at\">n =<\/span> <span class=\"dv\">104<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-79\"><a href=\"#page-code-3-1-cb1-79\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-80\"><a href=\"#page-code-3-1-cb1-80\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># summarize differences<\/span><\/span>\n<span id=\"page-code-3-1-cb1-81\"><a href=\"#page-code-3-1-cb1-81\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>comparison <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-82\"><a href=\"#page-code-3-1-cb1-82\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-83\"><a href=\"#page-code-3-1-cb1-83\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">parties_compared =<\/span> <span class=\"fu\">n<\/span>(),<\/span>\n<span id=\"page-code-3-1-cb1-84\"><a href=\"#page-code-3-1-cb1-84\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">exact_matches =<\/span> <span class=\"fu\">sum<\/span>(difference <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-85\"><a href=\"#page-code-3-1-cb1-85\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">nonzero_differences =<\/span> <span class=\"fu\">sum<\/span>(difference <span class=\"sc\">!=<\/span> <span class=\"dv\">0<\/span>, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-86\"><a href=\"#page-code-3-1-cb1-86\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">largest_absolute_difference =<\/span> <span class=\"fu\">max<\/span>(<span class=\"fu\">abs<\/span>(difference), <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>))<\/span>\n<span id=\"page-code-3-1-cb1-87\"><a href=\"#page-code-3-1-cb1-87\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-88\"><a href=\"#page-code-3-1-cb1-88\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Q2<\/span><\/span>\n<span id=\"page-code-3-1-cb1-89\"><a href=\"#page-code-3-1-cb1-89\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-90\"><a href=\"#page-code-3-1-cb1-90\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Democratic and Republican vote totals<\/span><\/span>\n<span id=\"page-code-3-1-cb1-91\"><a href=\"#page-code-3-1-cb1-91\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_margins <span class=\"ot\">&lt;-<\/span> official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-92\"><a href=\"#page-code-3-1-cb1-92\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-93\"><a href=\"#page-code-3-1-cb1-93\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">DEM_votes =<\/span> <span class=\"fu\">case_when<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-94\"><a href=\"#page-code-3-1-cb1-94\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;DEM&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate1,<\/span>\n<span id=\"page-code-3-1-cb1-95\"><a href=\"#page-code-3-1-cb1-95\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party2 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;DEM&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate2,<\/span>\n<span id=\"page-code-3-1-cb1-96\"><a href=\"#page-code-3-1-cb1-96\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"cn\">TRUE<\/span> <span class=\"sc\">~<\/span> <span class=\"cn\">NA_real_<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-97\"><a href=\"#page-code-3-1-cb1-97\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">REP_votes =<\/span> <span class=\"fu\">case_when<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-98\"><a href=\"#page-code-3-1-cb1-98\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;REP&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate1,<\/span>\n<span id=\"page-code-3-1-cb1-99\"><a href=\"#page-code-3-1-cb1-99\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party2 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;REP&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate2,<\/span>\n<span id=\"page-code-3-1-cb1-100\"><a href=\"#page-code-3-1-cb1-100\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"cn\">TRUE<\/span> <span class=\"sc\">~<\/span> <span class=\"cn\">NA_real_<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-101\"><a href=\"#page-code-3-1-cb1-101\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<span class=\"sc\">!<\/span><span class=\"fu\">is.na<\/span>(DEM_votes), <span class=\"sc\">!<\/span><span class=\"fu\">is.na<\/span>(REP_votes)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-102\"><a href=\"#page-code-3-1-cb1-102\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-103\"><a href=\"#page-code-3-1-cb1-103\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">vote_margin =<\/span> <span class=\"fu\">abs<\/span>(DEM_votes <span class=\"sc\">-<\/span> REP_votes),<\/span>\n<span id=\"page-code-3-1-cb1-104\"><a href=\"#page-code-3-1-cb1-104\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">winner =<\/span> <span class=\"fu\">if_else<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-105\"><a href=\"#page-code-3-1-cb1-105\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      DEM_votes <span class=\"sc\">&gt;<\/span> REP_votes,<\/span>\n<span id=\"page-code-3-1-cb1-106\"><a href=\"#page-code-3-1-cb1-106\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"st\">&quot;Democrat&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-107\"><a href=\"#page-code-3-1-cb1-107\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"st\">&quot;Republican&quot;<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-108\"><a href=\"#page-code-3-1-cb1-108\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(vote_margin)<\/span>\n<span id=\"page-code-3-1-cb1-109\"><a href=\"#page-code-3-1-cb1-109\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-110\"><a href=\"#page-code-3-1-cb1-110\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># 10 closest races<\/span><\/span>\n<span id=\"page-code-3-1-cb1-111\"><a href=\"#page-code-3-1-cb1-111\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>closest_races <span class=\"ot\">&lt;-<\/span> district_margins <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-112\"><a href=\"#page-code-3-1-cb1-112\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">slice_head<\/span>(<span class=\"at\">n =<\/span> <span class=\"dv\">10<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-113\"><a href=\"#page-code-3-1-cb1-113\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(CDDIST, DEM_votes, REP_votes, winner, vote_margin)<\/span>\n<span id=\"page-code-3-1-cb1-114\"><a href=\"#page-code-3-1-cb1-114\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-115\"><a href=\"#page-code-3-1-cb1-115\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(closest_races, <span class=\"fu\">aes<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-116\"><a href=\"#page-code-3-1-cb1-116\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"fu\">reorder<\/span>(<span class=\"fu\">factor<\/span>(CDDIST), vote_margin),<\/span>\n<span id=\"page-code-3-1-cb1-117\"><a href=\"#page-code-3-1-cb1-117\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> vote_margin)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-118\"><a href=\"#page-code-3-1-cb1-118\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_col<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-119\"><a href=\"#page-code-3-1-cb1-119\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">coord_flip<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-120\"><a href=\"#page-code-3-1-cb1-120\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-121\"><a href=\"#page-code-3-1-cb1-121\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;The 10 Closest California Congressional Races in 2024&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-122\"><a href=\"#page-code-3-1-cb1-122\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Congressional District&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-123\"><a href=\"#page-code-3-1-cb1-123\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Vote Margin&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-124\"><a href=\"#page-code-3-1-cb1-124\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span>\n<span id=\"page-code-3-1-cb1-125\"><a href=\"#page-code-3-1-cb1-125\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-126\"><a href=\"#page-code-3-1-cb1-126\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Q3<\/span><\/span>\n<span id=\"page-code-3-1-cb1-127\"><a href=\"#page-code-3-1-cb1-127\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># number of each party seats<\/span><\/span>\n<span id=\"page-code-3-1-cb1-128\"><a href=\"#page-code-3-1-cb1-128\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>seat_counts <span class=\"ot\">&lt;-<\/span> district_margins <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-129\"><a href=\"#page-code-3-1-cb1-129\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">count<\/span>(winner, <span class=\"at\">name =<\/span> <span class=\"st\">&quot;seats&quot;<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-130\"><a href=\"#page-code-3-1-cb1-130\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(<span class=\"fu\">desc<\/span>(seats))<\/span>\n<span id=\"page-code-3-1-cb1-131\"><a href=\"#page-code-3-1-cb1-131\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-132\"><a href=\"#page-code-3-1-cb1-132\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(seat_counts)<\/span>\n<span id=\"page-code-3-1-cb1-133\"><a href=\"#page-code-3-1-cb1-133\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-134\"><a href=\"#page-code-3-1-cb1-134\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(seat_counts, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> winner, <span class=\"at\">y =<\/span> seats)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-135\"><a href=\"#page-code-3-1-cb1-135\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_col<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-136\"><a href=\"#page-code-3-1-cb1-136\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<span class=\"at\">title =<\/span> <span class=\"st\">&quot;California Congressional Seats Won by Party&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-137\"><a href=\"#page-code-3-1-cb1-137\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Winning Party&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-138\"><a href=\"#page-code-3-1-cb1-138\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Number of Seats&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-3-1-cb1-139\"><a href=\"#page-code-3-1-cb1-139\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span><\/code><\/pre><\/div>","label":"part-3"}],"page":"Exploratory Analysis"}</script>
-<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-4-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-4-1-cb1-1\"><a href=\"#page-code-4-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_stats <span class=\"ot\">&lt;-<\/span> district_margins <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-2\"><a href=\"#page-code-4-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-3\"><a href=\"#page-code-4-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">total_two_party_votes =<\/span> DEM_votes <span class=\"sc\">+<\/span> REP_votes,<\/span>\n<span id=\"page-code-4-1-cb1-4\"><a href=\"#page-code-4-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_share =<\/span> DEM_votes <span class=\"sc\">/<\/span> total_two_party_votes,<\/span>\n<span id=\"page-code-4-1-cb1-5\"><a href=\"#page-code-4-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_share =<\/span> REP_votes <span class=\"sc\">/<\/span> total_two_party_votes<\/span>\n<span id=\"page-code-4-1-cb1-6\"><a href=\"#page-code-4-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  )<\/span>\n<span id=\"page-code-4-1-cb1-7\"><a href=\"#page-code-4-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(district_stats)<\/span>\n<span id=\"page-code-4-1-cb1-8\"><a href=\"#page-code-4-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-9\"><a href=\"#page-code-4-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># summary of seats<\/span><\/span>\n<span id=\"page-code-4-1-cb1-10\"><a href=\"#page-code-4-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>party_summary <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-11\"><a href=\"#page-code-4-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">party =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span>),<\/span>\n<span id=\"page-code-4-1-cb1-12\"><a href=\"#page-code-4-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">total_votes =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-13\"><a href=\"#page-code-4-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>DEM_votes),<\/span>\n<span id=\"page-code-4-1-cb1-14\"><a href=\"#page-code-4-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>REP_votes)),<\/span>\n<span id=\"page-code-4-1-cb1-15\"><a href=\"#page-code-4-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">seats =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-16\"><a href=\"#page-code-4-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>DEM_votes <span class=\"sc\">&gt;<\/span> district_stats<span class=\"sc\">$<\/span>REP_votes),<\/span>\n<span id=\"page-code-4-1-cb1-17\"><a href=\"#page-code-4-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>REP_votes <span class=\"sc\">&gt;<\/span> district_stats<span class=\"sc\">$<\/span>DEM_votes))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-18\"><a href=\"#page-code-4-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-19\"><a href=\"#page-code-4-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">vote_share =<\/span> total_votes <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(total_votes),<\/span>\n<span id=\"page-code-4-1-cb1-20\"><a href=\"#page-code-4-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">seat_share =<\/span> seats <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(seats))<\/span>\n<span id=\"page-code-4-1-cb1-21\"><a href=\"#page-code-4-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-22\"><a href=\"#page-code-4-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(party_summary)<\/span>\n<span id=\"page-code-4-1-cb1-23\"><a href=\"#page-code-4-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-24\"><a href=\"#page-code-4-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># seats won by party<\/span><\/span>\n<span id=\"page-code-4-1-cb1-25\"><a href=\"#page-code-4-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-26\"><a href=\"#page-code-4-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(party_summary, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> party, <span class=\"at\">y =<\/span> seats)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-27\"><a href=\"#page-code-4-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_col<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-28\"><a href=\"#page-code-4-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-29\"><a href=\"#page-code-4-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;California Congressional Seats by Party&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-30\"><a href=\"#page-code-4-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Party&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-31\"><a href=\"#page-code-4-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Seats Won&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-32\"><a href=\"#page-code-4-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-33\"><a href=\"#page-code-4-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-34\"><a href=\"#page-code-4-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># statewide party share<\/span><\/span>\n<span id=\"page-code-4-1-cb1-35\"><a href=\"#page-code-4-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-36\"><a href=\"#page-code-4-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(party_summary, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> party, <span class=\"at\">y =<\/span> vote_share)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-37\"><a href=\"#page-code-4-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_col<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-38\"><a href=\"#page-code-4-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">scale_y_continuous<\/span>(<span class=\"at\">labels =<\/span> scales<span class=\"sc\">::<\/span>percent) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-39\"><a href=\"#page-code-4-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-40\"><a href=\"#page-code-4-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;Statewide Two-Party Vote Share, 2024&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-41\"><a href=\"#page-code-4-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Party&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-42\"><a href=\"#page-code-4-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Share of Democratic and Republican Votes&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-43\"><a href=\"#page-code-4-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-44\"><a href=\"#page-code-4-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-45\"><a href=\"#page-code-4-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># mean-median score<\/span><\/span>\n<span id=\"page-code-4-1-cb1-46\"><a href=\"#page-code-4-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-47\"><a href=\"#page-code-4-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>mean_median <span class=\"ot\">&lt;-<\/span> district_stats <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-48\"><a href=\"#page-code-4-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-49\"><a href=\"#page-code-4-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">mean_dem_share =<\/span> <span class=\"fu\">mean<\/span>(dem_share),<\/span>\n<span id=\"page-code-4-1-cb1-50\"><a href=\"#page-code-4-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">median_dem_share =<\/span> <span class=\"fu\">median<\/span>(dem_share),<\/span>\n<span id=\"page-code-4-1-cb1-51\"><a href=\"#page-code-4-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">mean_median_score =<\/span> mean_dem_share <span class=\"sc\">-<\/span> median_dem_share)<\/span>\n<span id=\"page-code-4-1-cb1-52\"><a href=\"#page-code-4-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-53\"><a href=\"#page-code-4-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(mean_median)<\/span>\n<span id=\"page-code-4-1-cb1-54\"><a href=\"#page-code-4-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-55\"><a href=\"#page-code-4-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(district_stats, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> dem_share)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-56\"><a href=\"#page-code-4-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_histogram<\/span>(<span class=\"at\">bins =<\/span> <span class=\"dv\">10<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-57\"><a href=\"#page-code-4-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-58\"><a href=\"#page-code-4-1-cb1-58\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;Democratic Vote Shares Across Districts&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-59\"><a href=\"#page-code-4-1-cb1-59\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Democratic Vote Share&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-60\"><a href=\"#page-code-4-1-cb1-60\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Number of Districts&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-61\"><a href=\"#page-code-4-1-cb1-61\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span><\/code><\/pre><\/div>","label":"part-4"}],"page":"Partisan Advantage"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-1-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-1-1-cb1-1\"><a href=\"#page-code-1-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>congressional_data_2024 <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/tl_2024_06_cd119&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-2\"><a href=\"#page-code-1-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-3\"><a href=\"#page-code-1-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># mean-median scores<\/span><\/span>\n<span id=\"page-code-1-1-cb1-4\"><a href=\"#page-code-1-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># AB 604 map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-5\"><a href=\"#page-code-1-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab_mean_median_score <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">mean<\/span>(district_results<span class=\"sc\">$<\/span>dem_share) <span class=\"sc\">-<\/span> <span class=\"fu\">median<\/span>(district_results<span class=\"sc\">$<\/span>dem_share)<\/span>\n<span id=\"page-code-1-1-cb1-6\"><a href=\"#page-code-1-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-7\"><a href=\"#page-code-1-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># original 2024 map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-8\"><a href=\"#page-code-1-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_results <span class=\"ot\">&lt;-<\/span> official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-9\"><a href=\"#page-code-1-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-10\"><a href=\"#page-code-1-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem =<\/span> <span class=\"fu\">if_else<\/span>(party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;DEM&quot;<\/span>, official_candidate1, official_candidate2),<\/span>\n<span id=\"page-code-1-1-cb1-11\"><a href=\"#page-code-1-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep =<\/span> <span class=\"fu\">if_else<\/span>(party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;REP&quot;<\/span>, official_candidate1, official_candidate2),<\/span>\n<span id=\"page-code-1-1-cb1-12\"><a href=\"#page-code-1-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_share =<\/span> dem <span class=\"sc\">/<\/span> (dem <span class=\"sc\">+<\/span> rep),<\/span>\n<span id=\"page-code-1-1-cb1-13\"><a href=\"#page-code-1-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">winner =<\/span> <span class=\"fu\">if_else<\/span>(dem <span class=\"sc\">&gt;<\/span> rep, <span class=\"st\">&quot;Democrat&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span>))<\/span>\n<span id=\"page-code-1-1-cb1-14\"><a href=\"#page-code-1-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-15\"><a href=\"#page-code-1-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_mean_median_score <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">mean<\/span>(original_results<span class=\"sc\">$<\/span>dem_share) <span class=\"sc\">-<\/span> <span class=\"fu\">median<\/span>(original_results<span class=\"sc\">$<\/span>dem_share)<\/span>\n<span id=\"page-code-1-1-cb1-16\"><a href=\"#page-code-1-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-17\"><a href=\"#page-code-1-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># wasted votes for AB 604<\/span><\/span>\n<span id=\"page-code-1-1-cb1-18\"><a href=\"#page-code-1-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_results <span class=\"ot\">&lt;-<\/span> district_results <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-19\"><a href=\"#page-code-1-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">dem_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>, dem_votes <span class=\"sc\">-<\/span> (dem_votes <span class=\"sc\">+<\/span> rep_votes) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, dem_votes),<\/span>\n<span id=\"page-code-1-1-cb1-20\"><a href=\"#page-code-1-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>, rep_votes <span class=\"sc\">-<\/span> (dem_votes <span class=\"sc\">+<\/span> rep_votes) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, rep_votes))<\/span>\n<span id=\"page-code-1-1-cb1-21\"><a href=\"#page-code-1-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-22\"><a href=\"#page-code-1-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># efficiency gap for AB 604<\/span><\/span>\n<span id=\"page-code-1-1-cb1-23\"><a href=\"#page-code-1-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab_efficiency_gap <span class=\"ot\">&lt;-<\/span> (<span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>rep_wasted) <span class=\"sc\">-<\/span> <span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>dem_wasted)) <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>dem_votes <span class=\"sc\">+<\/span> district_results<span class=\"sc\">$<\/span>rep_votes)<\/span>\n<span id=\"page-code-1-1-cb1-24\"><a href=\"#page-code-1-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-25\"><a href=\"#page-code-1-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-26\"><a href=\"#page-code-1-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># wasted votes for original map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-27\"><a href=\"#page-code-1-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_results <span class=\"ot\">&lt;-<\/span> original_results <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-28\"><a href=\"#page-code-1-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">dem_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>, dem <span class=\"sc\">-<\/span> (dem <span class=\"sc\">+<\/span> rep) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, dem),<\/span>\n<span id=\"page-code-1-1-cb1-29\"><a href=\"#page-code-1-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_wasted =<\/span> <span class=\"fu\">if_else<\/span>(winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>, rep <span class=\"sc\">-<\/span> (dem <span class=\"sc\">+<\/span> rep) <span class=\"sc\">/<\/span> <span class=\"dv\">2<\/span>, rep))<\/span>\n<span id=\"page-code-1-1-cb1-30\"><a href=\"#page-code-1-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-31\"><a href=\"#page-code-1-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># efficiency gap for original map<\/span><\/span>\n<span id=\"page-code-1-1-cb1-32\"><a href=\"#page-code-1-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>original_efficiency_gap <span class=\"ot\">&lt;-<\/span> (<span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>rep_wasted) <span class=\"sc\">-<\/span> <span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>dem_wasted)) <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>DEM <span class=\"sc\">+<\/span> original_results<span class=\"sc\">$<\/span>REP)<\/span>\n<span id=\"page-code-1-1-cb1-33\"><a href=\"#page-code-1-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-34\"><a href=\"#page-code-1-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># SB 604 results<\/span><\/span>\n<span id=\"page-code-1-1-cb1-35\"><a href=\"#page-code-1-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab604_results <span class=\"ot\">&lt;-<\/span> ab604 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-36\"><a href=\"#page-code-1-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(district_results, <span class=\"at\">by =<\/span> <span class=\"st\">&quot;DISTRICT&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-37\"><a href=\"#page-code-1-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-38\"><a href=\"#page-code-1-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># actual results<\/span><\/span>\n<span id=\"page-code-1-1-cb1-39\"><a href=\"#page-code-1-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>congressional_results <span class=\"ot\">&lt;-<\/span> congressional_data_2024 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-40\"><a href=\"#page-code-1-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">CDDIST =<\/span> <span class=\"fu\">as.numeric<\/span>(CD119FP)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-1-1-cb1-41\"><a href=\"#page-code-1-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(original_results, <span class=\"at\">by =<\/span> <span class=\"st\">&quot;CDDIST&quot;<\/span>)<\/span>\n<span id=\"page-code-1-1-cb1-42\"><a href=\"#page-code-1-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-1-1-cb1-43\"><a href=\"#page-code-1-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># table with all results<\/span><\/span>\n<span id=\"page-code-1-1-cb1-44\"><a href=\"#page-code-1-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>comparison_metrics <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-45\"><a href=\"#page-code-1-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">map =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Original 2024 Map&quot;<\/span>, <span class=\"st\">&quot;AB 604 Map&quot;<\/span>),<\/span>\n<span id=\"page-code-1-1-cb1-46\"><a href=\"#page-code-1-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">democratic_seats =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-47\"><a href=\"#page-code-1-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>),<\/span>\n<span id=\"page-code-1-1-cb1-48\"><a href=\"#page-code-1-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Democrat&quot;<\/span>)),<\/span>\n<span id=\"page-code-1-1-cb1-49\"><a href=\"#page-code-1-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">republican_seats =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-50\"><a href=\"#page-code-1-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(original_results<span class=\"sc\">$<\/span>winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>),<\/span>\n<span id=\"page-code-1-1-cb1-51\"><a href=\"#page-code-1-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_results<span class=\"sc\">$<\/span>winner <span class=\"sc\">==<\/span> <span class=\"st\">&quot;Republican&quot;<\/span>)),<\/span>\n<span id=\"page-code-1-1-cb1-52\"><a href=\"#page-code-1-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">mean_median_score =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-53\"><a href=\"#page-code-1-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    original_mean_median_score,<\/span>\n<span id=\"page-code-1-1-cb1-54\"><a href=\"#page-code-1-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    ab_mean_median_score),<\/span>\n<span id=\"page-code-1-1-cb1-55\"><a href=\"#page-code-1-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">efficiency_gap =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-1-1-cb1-56\"><a href=\"#page-code-1-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    original_efficiency_gap,<\/span>\n<span id=\"page-code-1-1-cb1-57\"><a href=\"#page-code-1-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    ab_efficiency_gap))<\/span><\/code><\/pre><\/div>","label":"part-6"}],"page":"Results"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-2-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-2-1-cb1-1\"><a href=\"#page-code-2-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>votes_raw_data <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_csv<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/state_g24_sov_data_by_g24_srprec.csv&quot;<\/span>, <span class=\"at\">show_col_types =<\/span> <span class=\"cn\">FALSE<\/span>)<\/span>\n<span id=\"page-code-2-1-cb1-2\"><a href=\"#page-code-2-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-3\"><a href=\"#page-code-2-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>votes <span class=\"ot\">&lt;-<\/span> votes_raw_data<\/span>\n<span id=\"page-code-2-1-cb1-4\"><a href=\"#page-code-2-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-5\"><a href=\"#page-code-2-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># col types<\/span><\/span>\n<span id=\"page-code-2-1-cb1-6\"><a href=\"#page-code-2-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>column_types <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<span class=\"at\">column =<\/span> <span class=\"fu\">names<\/span>(votes), <span class=\"at\">type =<\/span> <span class=\"fu\">sapply<\/span>(votes, \\(x) <span class=\"fu\">class<\/span>(x)[<span class=\"dv\">1<\/span>]))<\/span>\n<span id=\"page-code-2-1-cb1-7\"><a href=\"#page-code-2-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-8\"><a href=\"#page-code-2-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># missing values<\/span><\/span>\n<span id=\"page-code-2-1-cb1-9\"><a href=\"#page-code-2-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>missing_values <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<span class=\"at\">column =<\/span> <span class=\"fu\">names<\/span>(votes),<\/span>\n<span id=\"page-code-2-1-cb1-10\"><a href=\"#page-code-2-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">missing =<\/span> <span class=\"fu\">sapply<\/span>(votes, \\(x) <span class=\"fu\">sum<\/span>(<span class=\"fu\">is.na<\/span>(x))),<\/span>\n<span id=\"page-code-2-1-cb1-11\"><a href=\"#page-code-2-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">percent_missing =<\/span> <span class=\"fu\">round<\/span>(<span class=\"fu\">sapply<\/span>(votes, \\(x) <span class=\"fu\">mean<\/span>(<span class=\"fu\">is.na<\/span>(x)) <span class=\"sc\">*<\/span> <span class=\"dv\">100<\/span>), <span class=\"dv\">2<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-12\"><a href=\"#page-code-2-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(<span class=\"fu\">desc<\/span>(missing))<\/span>\n<span id=\"page-code-2-1-cb1-13\"><a href=\"#page-code-2-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-14\"><a href=\"#page-code-2-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># duplicate rows<\/span><\/span>\n<span id=\"page-code-2-1-cb1-15\"><a href=\"#page-code-2-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>duplicate_values <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-2-1-cb1-16\"><a href=\"#page-code-2-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">measure =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Total rows&quot;<\/span>,<\/span>\n<span id=\"page-code-2-1-cb1-17\"><a href=\"#page-code-2-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"st\">&quot;Duplicate rows&quot;<\/span>,<\/span>\n<span id=\"page-code-2-1-cb1-18\"><a href=\"#page-code-2-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"st\">&quot;Rows remaining after removing duplicates&quot;<\/span>),<\/span>\n<span id=\"page-code-2-1-cb1-19\"><a href=\"#page-code-2-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">count =<\/span> <span class=\"fu\">c<\/span>(<span class=\"fu\">nrow<\/span>(votes), <span class=\"fu\">sum<\/span>(<span class=\"fu\">duplicated<\/span>(votes)), <span class=\"fu\">nrow<\/span>(<span class=\"fu\">distinct<\/span>(votes))))<\/span>\n<span id=\"page-code-2-1-cb1-20\"><a href=\"#page-code-2-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-21\"><a href=\"#page-code-2-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># distinct values in each col<\/span><\/span>\n<span id=\"page-code-2-1-cb1-22\"><a href=\"#page-code-2-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>distinct_values <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-2-1-cb1-23\"><a href=\"#page-code-2-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">column =<\/span> <span class=\"fu\">names<\/span>(votes),<\/span>\n<span id=\"page-code-2-1-cb1-24\"><a href=\"#page-code-2-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">distinct_values =<\/span> <span class=\"fu\">sapply<\/span>(votes, n_distinct))<\/span>\n<span id=\"page-code-2-1-cb1-25\"><a href=\"#page-code-2-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-26\"><a href=\"#page-code-2-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># summary of data<\/span><\/span>\n<span id=\"page-code-2-1-cb1-27\"><a href=\"#page-code-2-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>numeric_summary <span class=\"ot\">&lt;-<\/span> votes <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-28\"><a href=\"#page-code-2-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(<span class=\"fu\">where<\/span>(is.numeric)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-29\"><a href=\"#page-code-2-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summary<\/span>()<\/span>\n<span id=\"page-code-2-1-cb1-30\"><a href=\"#page-code-2-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-2-1-cb1-31\"><a href=\"#page-code-2-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># removed columns with 0 values in all rows<\/span><\/span>\n<span id=\"page-code-2-1-cb1-32\"><a href=\"#page-code-2-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>votes_clean <span class=\"ot\">&lt;-<\/span> votes <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-2-1-cb1-33\"><a href=\"#page-code-2-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(<span class=\"fu\">where<\/span>(<span class=\"sc\">~<\/span> <span class=\"sc\">!<\/span><span class=\"fu\">all<\/span>(.x <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">FALSE<\/span>)))<\/span><\/code><\/pre><\/div>","label":"part-2"}],"page":"Data Cleaning"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-3-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-3-1-cb1-1\"><a href=\"#page-code-3-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>candidates <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_csv<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-candidates-by-district.csv&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-2\"><a href=\"#page-code-3-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_data <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_excel<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-3\"><a href=\"#page-code-3-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-4\"><a href=\"#page-code-3-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Q1<\/span><\/span>\n<span id=\"page-code-3-1-cb1-5\"><a href=\"#page-code-3-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>congressional_votes <span class=\"ot\">&lt;-<\/span> votes_clean <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-6\"><a href=\"#page-code-3-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<span class=\"sc\">!<\/span><span class=\"fu\">str_detect<\/span>(SRPREC, <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;TOT&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-7\"><a href=\"#page-code-3-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">starts_with<\/span>(<span class=\"st\">&quot;CNG&quot;<\/span>), <span class=\"sc\">~<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(.x), <span class=\"at\">na =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;&quot;<\/span>, <span class=\"st\">&quot;***&quot;<\/span>)))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-8\"><a href=\"#page-code-3-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(CDDIST) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-9\"><a href=\"#page-code-3-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">starts_with<\/span>(<span class=\"st\">&quot;CNG&quot;<\/span>), <span class=\"sc\">~<\/span> <span class=\"fu\">sum<\/span>(.x, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>)), <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-10\"><a href=\"#page-code-3-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-11\"><a href=\"#page-code-3-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\">#  official district results<\/span><\/span>\n<span id=\"page-code-3-1-cb1-12\"><a href=\"#page-code-3-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_raw <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">read_excel<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx&quot;<\/span>, <span class=\"at\">col_names =<\/span> <span class=\"cn\">FALSE<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-13\"><a href=\"#page-code-3-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-14\"><a href=\"#page-code-3-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># congressional district sections<\/span><\/span>\n<span id=\"page-code-3-1-cb1-15\"><a href=\"#page-code-3-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_rows <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">which<\/span>(<span class=\"fu\">str_detect<\/span>(<span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(official_raw[[<span class=\"dv\">1<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-16\"><a href=\"#page-code-3-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;Congressional District&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)))<\/span>\n<span id=\"page-code-3-1-cb1-17\"><a href=\"#page-code-3-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-18\"><a href=\"#page-code-3-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># official candidate votes and party labels<\/span><\/span>\n<span id=\"page-code-3-1-cb1-19\"><a href=\"#page-code-3-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_totals <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">lapply<\/span>(district_rows, <span class=\"cf\">function<\/span>(i) {<\/span>\n<span id=\"page-code-3-1-cb1-20\"><a href=\"#page-code-3-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  district_number <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">str_extract<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-21\"><a href=\"#page-code-3-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">as.character<\/span>(official_raw[[<span class=\"dv\">1<\/span>]][i]), <span class=\"st\">&quot;<\/span><span class=\"sc\">\\\\<\/span><span class=\"st\">d+&quot;<\/span>))<\/span>\n<span id=\"page-code-3-1-cb1-22\"><a href=\"#page-code-3-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-23\"><a href=\"#page-code-3-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  next_district <span class=\"ot\">&lt;-<\/span> district_rows[district_rows <span class=\"sc\">&gt;<\/span> i]<\/span>\n<span id=\"page-code-3-1-cb1-24\"><a href=\"#page-code-3-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  end_row <span class=\"ot\">&lt;-<\/span> <span class=\"cf\">if<\/span> (<span class=\"fu\">length<\/span>(next_district) <span class=\"sc\">&gt;<\/span> <span class=\"dv\">0<\/span>) next_district[<span class=\"dv\">1<\/span>] <span class=\"sc\">-<\/span> <span class=\"dv\">1<\/span> <span class=\"cf\">else<\/span> <span class=\"fu\">nrow<\/span>(official_raw)<\/span>\n<span id=\"page-code-3-1-cb1-25\"><a href=\"#page-code-3-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  section <span class=\"ot\">&lt;-<\/span> official_raw[i<span class=\"sc\">:<\/span>end_row, ]<\/span>\n<span id=\"page-code-3-1-cb1-26\"><a href=\"#page-code-3-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-27\"><a href=\"#page-code-3-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  total_row <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">which<\/span>(<span class=\"fu\">str_detect<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-28\"><a href=\"#page-code-3-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">1<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-29\"><a href=\"#page-code-3-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;^District Totals$&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)))<\/span>\n<span id=\"page-code-3-1-cb1-30\"><a href=\"#page-code-3-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-31\"><a href=\"#page-code-3-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  candidate_rows <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">which<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-32\"><a href=\"#page-code-3-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">str_detect<\/span>(<span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">2<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-33\"><a href=\"#page-code-3-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>               <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;DEM|REP|IND|NPP&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)) <span class=\"sc\">&amp;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-34\"><a href=\"#page-code-3-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">str_detect<\/span>(<span class=\"fu\">coalesce<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">3<\/span>]]), <span class=\"st\">&quot;&quot;<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-35\"><a href=\"#page-code-3-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>               <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;DEM|REP|IND|NPP&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>)))<\/span>\n<span id=\"page-code-3-1-cb1-36\"><a href=\"#page-code-3-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-37\"><a href=\"#page-code-3-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"cf\">if<\/span> (<span class=\"fu\">length<\/span>(total_row) <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span> <span class=\"sc\">||<\/span> <span class=\"fu\">length<\/span>(candidate_rows) <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>) <span class=\"fu\">return<\/span>(<span class=\"cn\">NULL<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-38\"><a href=\"#page-code-3-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-39\"><a href=\"#page-code-3-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-40\"><a href=\"#page-code-3-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">CDDIST =<\/span> district_number,<\/span>\n<span id=\"page-code-3-1-cb1-41\"><a href=\"#page-code-3-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">official_candidate1 =<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">2<\/span>]][total_row[<span class=\"dv\">1<\/span>]])),<\/span>\n<span id=\"page-code-3-1-cb1-42\"><a href=\"#page-code-3-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">official_candidate2 =<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">3<\/span>]][total_row[<span class=\"dv\">1<\/span>]])),<\/span>\n<span id=\"page-code-3-1-cb1-43\"><a href=\"#page-code-3-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">party1 =<\/span> <span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">2<\/span>]][candidate_rows[<span class=\"dv\">1<\/span>]]),<\/span>\n<span id=\"page-code-3-1-cb1-44\"><a href=\"#page-code-3-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">party2 =<\/span> <span class=\"fu\">as.character<\/span>(section[[<span class=\"dv\">3<\/span>]][candidate_rows[<span class=\"dv\">1<\/span>]]))}) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-45\"><a href=\"#page-code-3-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">bind_rows<\/span>()<\/span>\n<span id=\"page-code-3-1-cb1-46\"><a href=\"#page-code-3-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-47\"><a href=\"#page-code-3-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># precinct vote totals by party and district<\/span><\/span>\n<span id=\"page-code-3-1-cb1-48\"><a href=\"#page-code-3-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>precinct_party_totals <span class=\"ot\">&lt;-<\/span> votes_clean <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-49\"><a href=\"#page-code-3-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-50\"><a href=\"#page-code-3-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    GEO_TYPE <span class=\"sc\">==<\/span> <span class=\"st\">&quot;srprec&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-51\"><a href=\"#page-code-3-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    CDDIST <span class=\"sc\">&gt;=<\/span> <span class=\"dv\">1<\/span>, CDDIST <span class=\"sc\">&lt;=<\/span> <span class=\"dv\">52<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-52\"><a href=\"#page-code-3-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"sc\">!<\/span><span class=\"fu\">str_detect<\/span>(SRPREC, <span class=\"fu\">regex<\/span>(<span class=\"st\">&quot;TOT&quot;<\/span>, <span class=\"at\">ignore_case =<\/span> <span class=\"cn\">TRUE<\/span>))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-53\"><a href=\"#page-code-3-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"fu\">across<\/span>(<span class=\"fu\">starts_with<\/span>(<span class=\"st\">&quot;CNG&quot;<\/span>), <span class=\"sc\">~<\/span> <span class=\"fu\">parse_number<\/span>(<span class=\"fu\">as.character<\/span>(.x), <span class=\"at\">na =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;&quot;<\/span>, <span class=\"st\">&quot;***&quot;<\/span>)))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-54\"><a href=\"#page-code-3-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(CDDIST) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-55\"><a href=\"#page-code-3-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-56\"><a href=\"#page-code-3-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem =<\/span> <span class=\"fu\">sum<\/span>(CNGDEM01, CNGDEM02, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-57\"><a href=\"#page-code-3-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep =<\/span> <span class=\"fu\">sum<\/span>(CNGREP01, CNGREP02, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-58\"><a href=\"#page-code-3-1-cb1-58\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">ind =<\/span> <span class=\"fu\">sum<\/span>(CNGIND01, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-59\"><a href=\"#page-code-3-1-cb1-59\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-60\"><a href=\"#page-code-3-1-cb1-60\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-61\"><a href=\"#page-code-3-1-cb1-61\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># official results in long format<\/span><\/span>\n<span id=\"page-code-3-1-cb1-62\"><a href=\"#page-code-3-1-cb1-62\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>official_party_totals <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">bind_rows<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-63\"><a href=\"#page-code-3-1-cb1-63\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-64\"><a href=\"#page-code-3-1-cb1-64\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">transmute<\/span>(CDDIST, <span class=\"at\">party =<\/span> party1, <span class=\"at\">official_votes =<\/span> official_candidate1),<\/span>\n<span id=\"page-code-3-1-cb1-65\"><a href=\"#page-code-3-1-cb1-65\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-66\"><a href=\"#page-code-3-1-cb1-66\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">transmute<\/span>(CDDIST, <span class=\"at\">party =<\/span> party2, <span class=\"at\">official_votes =<\/span> official_candidate2)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-67\"><a href=\"#page-code-3-1-cb1-67\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(CDDIST, party) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-68\"><a href=\"#page-code-3-1-cb1-68\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"at\">official_votes =<\/span> <span class=\"fu\">sum<\/span>(official_votes, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>), <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-69\"><a href=\"#page-code-3-1-cb1-69\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-70\"><a href=\"#page-code-3-1-cb1-70\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># precinct results in long format<\/span><\/span>\n<span id=\"page-code-3-1-cb1-71\"><a href=\"#page-code-3-1-cb1-71\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>precinct_long <span class=\"ot\">&lt;-<\/span> precinct_party_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-72\"><a href=\"#page-code-3-1-cb1-72\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">pivot_longer<\/span>(<span class=\"fu\">c<\/span>(dem, rep, ind), <span class=\"at\">names_to =<\/span> <span class=\"st\">&quot;party&quot;<\/span>, <span class=\"at\">values_to =<\/span> <span class=\"st\">&quot;precinct_votes&quot;<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-73\"><a href=\"#page-code-3-1-cb1-73\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">party =<\/span> <span class=\"fu\">toupper<\/span>(<span class=\"fu\">str_trim<\/span>(party)))<\/span>\n<span id=\"page-code-3-1-cb1-74\"><a href=\"#page-code-3-1-cb1-74\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-75\"><a href=\"#page-code-3-1-cb1-75\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># compare precinct totals with official totals<\/span><\/span>\n<span id=\"page-code-3-1-cb1-76\"><a href=\"#page-code-3-1-cb1-76\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>comparison <span class=\"ot\">&lt;-<\/span> official_party_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-77\"><a href=\"#page-code-3-1-cb1-77\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">party =<\/span> <span class=\"fu\">str_trim<\/span>(party)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-78\"><a href=\"#page-code-3-1-cb1-78\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(precinct_long, <span class=\"at\">by =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;CDDIST&quot;<\/span>, <span class=\"st\">&quot;party&quot;<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-79\"><a href=\"#page-code-3-1-cb1-79\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<span class=\"at\">difference =<\/span> precinct_votes <span class=\"sc\">-<\/span> official_votes) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-80\"><a href=\"#page-code-3-1-cb1-80\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(CDDIST, party)<\/span>\n<span id=\"page-code-3-1-cb1-81\"><a href=\"#page-code-3-1-cb1-81\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-82\"><a href=\"#page-code-3-1-cb1-82\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(comparison, <span class=\"at\">n =<\/span> <span class=\"dv\">104<\/span>)<\/span>\n<span id=\"page-code-3-1-cb1-83\"><a href=\"#page-code-3-1-cb1-83\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-84\"><a href=\"#page-code-3-1-cb1-84\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># summarize differences<\/span><\/span>\n<span id=\"page-code-3-1-cb1-85\"><a href=\"#page-code-3-1-cb1-85\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>comparison <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-86\"><a href=\"#page-code-3-1-cb1-86\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-87\"><a href=\"#page-code-3-1-cb1-87\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">parties_compared =<\/span> <span class=\"fu\">n<\/span>(),<\/span>\n<span id=\"page-code-3-1-cb1-88\"><a href=\"#page-code-3-1-cb1-88\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">exact_matches =<\/span> <span class=\"fu\">sum<\/span>(difference <span class=\"sc\">==<\/span> <span class=\"dv\">0<\/span>, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-89\"><a href=\"#page-code-3-1-cb1-89\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">nonzero_differences =<\/span> <span class=\"fu\">sum<\/span>(difference <span class=\"sc\">!=<\/span> <span class=\"dv\">0<\/span>, <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-90\"><a href=\"#page-code-3-1-cb1-90\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">largest_absolute_difference =<\/span> <span class=\"fu\">max<\/span>(<span class=\"fu\">abs<\/span>(difference), <span class=\"at\">na.rm =<\/span> <span class=\"cn\">TRUE<\/span>))<\/span>\n<span id=\"page-code-3-1-cb1-91\"><a href=\"#page-code-3-1-cb1-91\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-92\"><a href=\"#page-code-3-1-cb1-92\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Q2<\/span><\/span>\n<span id=\"page-code-3-1-cb1-93\"><a href=\"#page-code-3-1-cb1-93\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-94\"><a href=\"#page-code-3-1-cb1-94\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Democratic and Republican vote totals<\/span><\/span>\n<span id=\"page-code-3-1-cb1-95\"><a href=\"#page-code-3-1-cb1-95\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_margins <span class=\"ot\">&lt;-<\/span> official_totals <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-96\"><a href=\"#page-code-3-1-cb1-96\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-97\"><a href=\"#page-code-3-1-cb1-97\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_votes =<\/span> <span class=\"fu\">case_when<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-98\"><a href=\"#page-code-3-1-cb1-98\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;DEM&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate1,<\/span>\n<span id=\"page-code-3-1-cb1-99\"><a href=\"#page-code-3-1-cb1-99\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party2 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;DEM&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate2,<\/span>\n<span id=\"page-code-3-1-cb1-100\"><a href=\"#page-code-3-1-cb1-100\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"cn\">TRUE<\/span> <span class=\"sc\">~<\/span> <span class=\"cn\">NA_real_<\/span>),<\/span>\n<span id=\"page-code-3-1-cb1-101\"><a href=\"#page-code-3-1-cb1-101\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_votes =<\/span> <span class=\"fu\">case_when<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-102\"><a href=\"#page-code-3-1-cb1-102\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party1 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;REP&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate1,<\/span>\n<span id=\"page-code-3-1-cb1-103\"><a href=\"#page-code-3-1-cb1-103\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      party2 <span class=\"sc\">==<\/span> <span class=\"st\">&quot;REP&quot;<\/span> <span class=\"sc\">~<\/span> official_candidate2,<\/span>\n<span id=\"page-code-3-1-cb1-104\"><a href=\"#page-code-3-1-cb1-104\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"cn\">TRUE<\/span> <span class=\"sc\">~<\/span> <span class=\"cn\">NA_real_<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-105\"><a href=\"#page-code-3-1-cb1-105\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<span class=\"sc\">!<\/span><span class=\"fu\">is.na<\/span>(dem_votes), <span class=\"sc\">!<\/span><span class=\"fu\">is.na<\/span>(rep_votes)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-106\"><a href=\"#page-code-3-1-cb1-106\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-107\"><a href=\"#page-code-3-1-cb1-107\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">vote_margin =<\/span> <span class=\"fu\">abs<\/span>(dem_votes <span class=\"sc\">-<\/span> rep_votes),<\/span>\n<span id=\"page-code-3-1-cb1-108\"><a href=\"#page-code-3-1-cb1-108\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">winner =<\/span> <span class=\"fu\">if_else<\/span>(<\/span>\n<span id=\"page-code-3-1-cb1-109\"><a href=\"#page-code-3-1-cb1-109\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      dem_votes <span class=\"sc\">&gt;<\/span> rep_votes,<\/span>\n<span id=\"page-code-3-1-cb1-110\"><a href=\"#page-code-3-1-cb1-110\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"st\">&quot;Democrat&quot;<\/span>,<\/span>\n<span id=\"page-code-3-1-cb1-111\"><a href=\"#page-code-3-1-cb1-111\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>      <span class=\"st\">&quot;Republican&quot;<\/span>)) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-112\"><a href=\"#page-code-3-1-cb1-112\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(vote_margin)<\/span>\n<span id=\"page-code-3-1-cb1-113\"><a href=\"#page-code-3-1-cb1-113\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-114\"><a href=\"#page-code-3-1-cb1-114\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># 10 closest races<\/span><\/span>\n<span id=\"page-code-3-1-cb1-115\"><a href=\"#page-code-3-1-cb1-115\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>closest_races <span class=\"ot\">&lt;-<\/span> district_margins <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-116\"><a href=\"#page-code-3-1-cb1-116\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">slice_head<\/span>(<span class=\"at\">n =<\/span> <span class=\"dv\">10<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-117\"><a href=\"#page-code-3-1-cb1-117\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">select<\/span>(CDDIST, dem_votes, dem_votes, winner, vote_margin)<\/span>\n<span id=\"page-code-3-1-cb1-118\"><a href=\"#page-code-3-1-cb1-118\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-119\"><a href=\"#page-code-3-1-cb1-119\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># Q3<\/span><\/span>\n<span id=\"page-code-3-1-cb1-120\"><a href=\"#page-code-3-1-cb1-120\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># number of each party seats<\/span><\/span>\n<span id=\"page-code-3-1-cb1-121\"><a href=\"#page-code-3-1-cb1-121\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>seat_counts <span class=\"ot\">&lt;-<\/span> district_margins <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-122\"><a href=\"#page-code-3-1-cb1-122\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">count<\/span>(winner, <span class=\"at\">name =<\/span> <span class=\"st\">&quot;seats&quot;<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-3-1-cb1-123\"><a href=\"#page-code-3-1-cb1-123\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">arrange<\/span>(<span class=\"fu\">desc<\/span>(seats))<\/span>\n<span id=\"page-code-3-1-cb1-124\"><a href=\"#page-code-3-1-cb1-124\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-3-1-cb1-125\"><a href=\"#page-code-3-1-cb1-125\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(seat_counts)<\/span><\/code><\/pre><\/div>","label":"part-3"}],"page":"Exploratory Analysis"}</script>
+<script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-4-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-4-1-cb1-1\"><a href=\"#page-code-4-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_stats <span class=\"ot\">&lt;-<\/span> district_margins <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-2\"><a href=\"#page-code-4-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-3\"><a href=\"#page-code-4-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">total_two_party_votes =<\/span> dem_votes <span class=\"sc\">+<\/span> rep_votes,<\/span>\n<span id=\"page-code-4-1-cb1-4\"><a href=\"#page-code-4-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_share =<\/span> dem_votes <span class=\"sc\">/<\/span> total_two_party_votes,<\/span>\n<span id=\"page-code-4-1-cb1-5\"><a href=\"#page-code-4-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_share =<\/span> rep_votes <span class=\"sc\">/<\/span> total_two_party_votes<\/span>\n<span id=\"page-code-4-1-cb1-6\"><a href=\"#page-code-4-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  )<\/span>\n<span id=\"page-code-4-1-cb1-7\"><a href=\"#page-code-4-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(district_stats)<\/span>\n<span id=\"page-code-4-1-cb1-8\"><a href=\"#page-code-4-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-9\"><a href=\"#page-code-4-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># summary of seats<\/span><\/span>\n<span id=\"page-code-4-1-cb1-10\"><a href=\"#page-code-4-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>party_summary <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">tibble<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-11\"><a href=\"#page-code-4-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">party =<\/span> <span class=\"fu\">c<\/span>(<span class=\"st\">&quot;Democrat&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span>),<\/span>\n<span id=\"page-code-4-1-cb1-12\"><a href=\"#page-code-4-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">total_votes =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-13\"><a href=\"#page-code-4-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>dem_votes),<\/span>\n<span id=\"page-code-4-1-cb1-14\"><a href=\"#page-code-4-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>rep_votes)),<\/span>\n<span id=\"page-code-4-1-cb1-15\"><a href=\"#page-code-4-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"at\">seats =<\/span> <span class=\"fu\">c<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-16\"><a href=\"#page-code-4-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>dem_votes <span class=\"sc\">&gt;<\/span> district_stats<span class=\"sc\">$<\/span>rep_votes),<\/span>\n<span id=\"page-code-4-1-cb1-17\"><a href=\"#page-code-4-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"fu\">sum<\/span>(district_stats<span class=\"sc\">$<\/span>rep_votes <span class=\"sc\">&gt;<\/span> district_stats<span class=\"sc\">$<\/span>dem_votes))) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-18\"><a href=\"#page-code-4-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-19\"><a href=\"#page-code-4-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">vote_share =<\/span> total_votes <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(total_votes),<\/span>\n<span id=\"page-code-4-1-cb1-20\"><a href=\"#page-code-4-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">seat_share =<\/span> seats <span class=\"sc\">/<\/span> <span class=\"fu\">sum<\/span>(seats))<\/span>\n<span id=\"page-code-4-1-cb1-21\"><a href=\"#page-code-4-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-22\"><a href=\"#page-code-4-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(party_summary)<\/span>\n<span id=\"page-code-4-1-cb1-23\"><a href=\"#page-code-4-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-24\"><a href=\"#page-code-4-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># seats won by party<\/span><\/span>\n<span id=\"page-code-4-1-cb1-25\"><a href=\"#page-code-4-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-26\"><a href=\"#page-code-4-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(party_summary, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> party, <span class=\"at\">y =<\/span> seats)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-27\"><a href=\"#page-code-4-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_col<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-28\"><a href=\"#page-code-4-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-29\"><a href=\"#page-code-4-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;California Congressional Seats by Party&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-30\"><a href=\"#page-code-4-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Party&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-31\"><a href=\"#page-code-4-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Seats Won&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-32\"><a href=\"#page-code-4-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-33\"><a href=\"#page-code-4-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-34\"><a href=\"#page-code-4-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># statewide party share<\/span><\/span>\n<span id=\"page-code-4-1-cb1-35\"><a href=\"#page-code-4-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-36\"><a href=\"#page-code-4-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(party_summary, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> party, <span class=\"at\">y =<\/span> vote_share)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-37\"><a href=\"#page-code-4-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_col<\/span>() <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-38\"><a href=\"#page-code-4-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">scale_y_continuous<\/span>(<span class=\"at\">labels =<\/span> scales<span class=\"sc\">::<\/span>percent) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-39\"><a href=\"#page-code-4-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-40\"><a href=\"#page-code-4-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;Statewide Two-Party Vote Share, 2024&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-41\"><a href=\"#page-code-4-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Party&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-42\"><a href=\"#page-code-4-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Share of Democratic and Republican Votes&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-43\"><a href=\"#page-code-4-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span>\n<span id=\"page-code-4-1-cb1-44\"><a href=\"#page-code-4-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-45\"><a href=\"#page-code-4-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># mean-median score<\/span><\/span>\n<span id=\"page-code-4-1-cb1-46\"><a href=\"#page-code-4-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-47\"><a href=\"#page-code-4-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>mean_median <span class=\"ot\">&lt;-<\/span> district_stats <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-4-1-cb1-48\"><a href=\"#page-code-4-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-49\"><a href=\"#page-code-4-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">mean_dem_share =<\/span> <span class=\"fu\">mean<\/span>(dem_share),<\/span>\n<span id=\"page-code-4-1-cb1-50\"><a href=\"#page-code-4-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">median_dem_share =<\/span> <span class=\"fu\">median<\/span>(dem_share),<\/span>\n<span id=\"page-code-4-1-cb1-51\"><a href=\"#page-code-4-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">mean_median_score =<\/span> mean_dem_share <span class=\"sc\">-<\/span> median_dem_share)<\/span>\n<span id=\"page-code-4-1-cb1-52\"><a href=\"#page-code-4-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-53\"><a href=\"#page-code-4-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">print<\/span>(mean_median)<\/span>\n<span id=\"page-code-4-1-cb1-54\"><a href=\"#page-code-4-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-4-1-cb1-55\"><a href=\"#page-code-4-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"fu\">ggplot<\/span>(district_stats, <span class=\"fu\">aes<\/span>(<span class=\"at\">x =<\/span> dem_share)) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-56\"><a href=\"#page-code-4-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">geom_histogram<\/span>(<span class=\"at\">bins =<\/span> <span class=\"dv\">10<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-57\"><a href=\"#page-code-4-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">labs<\/span>(<\/span>\n<span id=\"page-code-4-1-cb1-58\"><a href=\"#page-code-4-1-cb1-58\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">title =<\/span> <span class=\"st\">&quot;Democratic Vote Shares Across Districts&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-59\"><a href=\"#page-code-4-1-cb1-59\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">x =<\/span> <span class=\"st\">&quot;Democratic Vote Share&quot;<\/span>,<\/span>\n<span id=\"page-code-4-1-cb1-60\"><a href=\"#page-code-4-1-cb1-60\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">y =<\/span> <span class=\"st\">&quot;Number of Districts&quot;<\/span>) <span class=\"sc\">+<\/span><\/span>\n<span id=\"page-code-4-1-cb1-61\"><a href=\"#page-code-4-1-cb1-61\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">theme_minimal<\/span>()<\/span><\/code><\/pre><\/div>","label":"part-4"}],"page":"Partisan Advantage"}</script>
 <script type="application/json" class="page-code-data">{"blocks":[{"html":"<div class=\"sourceCode\" id=\"page-code-5-1-cb1\"><pre\nclass=\"sourceCode r\"><code class=\"sourceCode r\"><span id=\"page-code-5-1-cb1-1\"><a href=\"#page-code-5-1-cb1-1\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># import source of shapefiles for district map proposed in AB 604<\/span><\/span>\n<span id=\"page-code-5-1-cb1-2\"><a href=\"#page-code-5-1-cb1-2\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab604 <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/AB604&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-3\"><a href=\"#page-code-5-1-cb1-3\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-4\"><a href=\"#page-code-5-1-cb1-4\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># import SR precinct shapefiles<\/span><\/span>\n<span id=\"page-code-5-1-cb1-5\"><a href=\"#page-code-5-1-cb1-5\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>sr_shp <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_read<\/span>(<span class=\"st\">&quot;/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/srprec_state_g24_v01_shp&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-6\"><a href=\"#page-code-5-1-cb1-6\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-7\"><a href=\"#page-code-5-1-cb1-7\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># correct geometries and mistakes in SR file<\/span><\/span>\n<span id=\"page-code-5-1-cb1-8\"><a href=\"#page-code-5-1-cb1-8\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>sr_shp <span class=\"ot\">&lt;-<\/span> sr_shp <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-9\"><a href=\"#page-code-5-1-cb1-9\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_transform<\/span>(<span class=\"dv\">3310<\/span>) <span class=\"sc\">|&gt;<\/span>          <span class=\"co\"># switch to equal area projection first<\/span><\/span>\n<span id=\"page-code-5-1-cb1-10\"><a href=\"#page-code-5-1-cb1-10\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_set_precision<\/span>(<span class=\"dv\">1<\/span>) <span class=\"sc\">|&gt;<\/span>         <span class=\"co\"># snap points to 1 m grid<\/span><\/span>\n<span id=\"page-code-5-1-cb1-11\"><a href=\"#page-code-5-1-cb1-11\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_make_valid<\/span>() <span class=\"sc\">|&gt;<\/span>             <span class=\"co\"># fix self-intersections/bow-ties<\/span><\/span>\n<span id=\"page-code-5-1-cb1-12\"><a href=\"#page-code-5-1-cb1-12\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_collection_extract<\/span>(<span class=\"st\">&quot;POLYGON&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-13\"><a href=\"#page-code-5-1-cb1-13\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-14\"><a href=\"#page-code-5-1-cb1-14\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># convert coordinates and fix invalid geometries<\/span><\/span>\n<span id=\"page-code-5-1-cb1-15\"><a href=\"#page-code-5-1-cb1-15\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>ab604 <span class=\"ot\">&lt;-<\/span> ab604 <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-16\"><a href=\"#page-code-5-1-cb1-16\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_transform<\/span>(<span class=\"dv\">3310<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-17\"><a href=\"#page-code-5-1-cb1-17\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_make_valid<\/span>()<\/span>\n<span id=\"page-code-5-1-cb1-18\"><a href=\"#page-code-5-1-cb1-18\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-19\"><a href=\"#page-code-5-1-cb1-19\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># combine pieces belonging to the same precinct<\/span><\/span>\n<span id=\"page-code-5-1-cb1-20\"><a href=\"#page-code-5-1-cb1-20\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>sr_shp_clean <span class=\"ot\">&lt;-<\/span> sr_shp <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-21\"><a href=\"#page-code-5-1-cb1-21\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(SRPREC_KEY, SRPREC, COUNTY, ELECTION, PREC_TYPE, FIPS_CODE) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-22\"><a href=\"#page-code-5-1-cb1-22\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<span class=\"at\">geometry =<\/span> <span class=\"fu\">st_union<\/span>(geometry), <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-23\"><a href=\"#page-code-5-1-cb1-23\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">filter<\/span>(<span class=\"sc\">!<\/span><span class=\"fu\">is.na<\/span>(SRPREC_KEY))<\/span>\n<span id=\"page-code-5-1-cb1-24\"><a href=\"#page-code-5-1-cb1-24\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-25\"><a href=\"#page-code-5-1-cb1-25\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># join precinct shapes to election results<\/span><\/span>\n<span id=\"page-code-5-1-cb1-26\"><a href=\"#page-code-5-1-cb1-26\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>sr_data <span class=\"ot\">&lt;-<\/span> sr_shp_clean <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-27\"><a href=\"#page-code-5-1-cb1-27\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">left_join<\/span>(votes_clean, <span class=\"at\">by =<\/span> <span class=\"st\">&quot;SRPREC_KEY&quot;<\/span>)<\/span>\n<span id=\"page-code-5-1-cb1-28\"><a href=\"#page-code-5-1-cb1-28\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-29\"><a href=\"#page-code-5-1-cb1-29\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># calculate votes and precincts<\/span><\/span>\n<span id=\"page-code-5-1-cb1-30\"><a href=\"#page-code-5-1-cb1-30\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>sr_data <span class=\"ot\">&lt;-<\/span> sr_data <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-31\"><a href=\"#page-code-5-1-cb1-31\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-5-1-cb1-32\"><a href=\"#page-code-5-1-cb1-32\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">CNGDEM01 =<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">na_if<\/span>(CNGDEM01, <span class=\"st\">&quot;***&quot;<\/span>)),<\/span>\n<span id=\"page-code-5-1-cb1-33\"><a href=\"#page-code-5-1-cb1-33\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">CNGDEM02 =<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">na_if<\/span>(CNGDEM02, <span class=\"st\">&quot;***&quot;<\/span>)),<\/span>\n<span id=\"page-code-5-1-cb1-34\"><a href=\"#page-code-5-1-cb1-34\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">CNGREP01 =<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">na_if<\/span>(CNGREP01, <span class=\"st\">&quot;***&quot;<\/span>)),<\/span>\n<span id=\"page-code-5-1-cb1-35\"><a href=\"#page-code-5-1-cb1-35\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">CNGREP02 =<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">na_if<\/span>(CNGREP02, <span class=\"st\">&quot;***&quot;<\/span>)),<\/span>\n<span id=\"page-code-5-1-cb1-36\"><a href=\"#page-code-5-1-cb1-36\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_votes =<\/span> <span class=\"fu\">coalesce<\/span>(CNGDEM01, <span class=\"dv\">0<\/span>) <span class=\"sc\">+<\/span> <span class=\"fu\">coalesce<\/span>(CNGDEM02, <span class=\"dv\">0<\/span>),<\/span>\n<span id=\"page-code-5-1-cb1-37\"><a href=\"#page-code-5-1-cb1-37\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_votes =<\/span> <span class=\"fu\">coalesce<\/span>(CNGREP01, <span class=\"dv\">0<\/span>) <span class=\"sc\">+<\/span> <span class=\"fu\">coalesce<\/span>(CNGREP02, <span class=\"dv\">0<\/span>),<\/span>\n<span id=\"page-code-5-1-cb1-38\"><a href=\"#page-code-5-1-cb1-38\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">precinct_area =<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">st_area<\/span>(geometry)))<\/span>\n<span id=\"page-code-5-1-cb1-39\"><a href=\"#page-code-5-1-cb1-39\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-40\"><a href=\"#page-code-5-1-cb1-40\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># combine precincts with AB 604 data<\/span><\/span>\n<span id=\"page-code-5-1-cb1-41\"><a href=\"#page-code-5-1-cb1-41\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>intersections <span class=\"ot\">&lt;-<\/span> <span class=\"fu\">st_intersection<\/span>(<\/span>\n<span id=\"page-code-5-1-cb1-42\"><a href=\"#page-code-5-1-cb1-42\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  sr_data <span class=\"sc\">|&gt;<\/span> <span class=\"fu\">select<\/span>(SRPREC_KEY, dem_votes, rep_votes, precinct_area),<\/span>\n<span id=\"page-code-5-1-cb1-43\"><a href=\"#page-code-5-1-cb1-43\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  ab604 <span class=\"sc\">|&gt;<\/span> <span class=\"fu\">select<\/span>(DISTRICT))<\/span>\n<span id=\"page-code-5-1-cb1-44\"><a href=\"#page-code-5-1-cb1-44\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-45\"><a href=\"#page-code-5-1-cb1-45\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># votes by area<\/span><\/span>\n<span id=\"page-code-5-1-cb1-46\"><a href=\"#page-code-5-1-cb1-46\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>intersections <span class=\"ot\">&lt;-<\/span> intersections <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-47\"><a href=\"#page-code-5-1-cb1-47\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-5-1-cb1-48\"><a href=\"#page-code-5-1-cb1-48\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">fraction =<\/span> <span class=\"fu\">as.numeric<\/span>(<span class=\"fu\">st_area<\/span>(geometry)) <span class=\"sc\">/<\/span> precinct_area,<\/span>\n<span id=\"page-code-5-1-cb1-49\"><a href=\"#page-code-5-1-cb1-49\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_est =<\/span> dem_votes <span class=\"sc\">*<\/span> fraction,<\/span>\n<span id=\"page-code-5-1-cb1-50\"><a href=\"#page-code-5-1-cb1-50\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_est =<\/span> rep_votes <span class=\"sc\">*<\/span> fraction)<\/span>\n<span id=\"page-code-5-1-cb1-51\"><a href=\"#page-code-5-1-cb1-51\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-52\"><a href=\"#page-code-5-1-cb1-52\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># estimated votes by district<\/span><\/span>\n<span id=\"page-code-5-1-cb1-53\"><a href=\"#page-code-5-1-cb1-53\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_results <span class=\"ot\">&lt;-<\/span> intersections <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-54\"><a href=\"#page-code-5-1-cb1-54\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">st_drop_geometry<\/span>() <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-55\"><a href=\"#page-code-5-1-cb1-55\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">group_by<\/span>(DISTRICT) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-56\"><a href=\"#page-code-5-1-cb1-56\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">summarize<\/span>(<\/span>\n<span id=\"page-code-5-1-cb1-57\"><a href=\"#page-code-5-1-cb1-57\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_votes =<\/span> <span class=\"fu\">sum<\/span>(dem_est),<\/span>\n<span id=\"page-code-5-1-cb1-58\"><a href=\"#page-code-5-1-cb1-58\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">rep_votes =<\/span> <span class=\"fu\">sum<\/span>(rep_est),<\/span>\n<span id=\"page-code-5-1-cb1-59\"><a href=\"#page-code-5-1-cb1-59\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">.groups =<\/span> <span class=\"st\">&quot;drop&quot;<\/span>) <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-60\"><a href=\"#page-code-5-1-cb1-60\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">mutate<\/span>(<\/span>\n<span id=\"page-code-5-1-cb1-61\"><a href=\"#page-code-5-1-cb1-61\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">dem_share =<\/span> dem_votes <span class=\"sc\">/<\/span> (dem_votes <span class=\"sc\">+<\/span> rep_votes),<\/span>\n<span id=\"page-code-5-1-cb1-62\"><a href=\"#page-code-5-1-cb1-62\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">winner =<\/span> <span class=\"fu\">if_else<\/span>(dem_votes <span class=\"sc\">&gt;<\/span> rep_votes, <span class=\"st\">&quot;Democrat&quot;<\/span>, <span class=\"st\">&quot;Republican&quot;<\/span>),<\/span>\n<span id=\"page-code-5-1-cb1-63\"><a href=\"#page-code-5-1-cb1-63\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>    <span class=\"at\">margin =<\/span> <span class=\"fu\">abs<\/span>(dem_votes <span class=\"sc\">-<\/span> rep_votes))<\/span>\n<span id=\"page-code-5-1-cb1-64\"><a href=\"#page-code-5-1-cb1-64\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-65\"><a href=\"#page-code-5-1-cb1-65\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>district_results<\/span>\n<span id=\"page-code-5-1-cb1-66\"><a href=\"#page-code-5-1-cb1-66\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><\/span>\n<span id=\"page-code-5-1-cb1-67\"><a href=\"#page-code-5-1-cb1-67\" aria-hidden=\"true\" tabindex=\"-1\"><\/a><span class=\"co\"># amount of wins for each party<\/span><\/span>\n<span id=\"page-code-5-1-cb1-68\"><a href=\"#page-code-5-1-cb1-68\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>winner_count <span class=\"ot\">&lt;-<\/span> district_results <span class=\"sc\">|&gt;<\/span><\/span>\n<span id=\"page-code-5-1-cb1-69\"><a href=\"#page-code-5-1-cb1-69\" aria-hidden=\"true\" tabindex=\"-1\"><\/a>  <span class=\"fu\">count<\/span>(winner)<\/span><\/code><\/pre><\/div>","label":"part-5"}],"page":"Re-running the 2024 Election: Area-weighted Interpolation"}</script>
 
 <script type="application/javascript">

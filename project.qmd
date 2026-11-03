@@ -95,7 +95,7 @@ distinct_values <- tibble(
   column = names(votes),
   distinct_values = sapply(votes, n_distinct))
 
-# summary of data
+# summary of data (check no negative values)
 numeric_summary <- votes |>
   select(where(is.numeric)) |>
   summary()
@@ -103,6 +103,13 @@ numeric_summary <- votes |>
 # removed columns with 0 values in all rows
 votes_clean <- votes |>
   select(where(~ !all(.x == 0, na.rm = FALSE)))
+
+# combine all rows to have 52 unique rows, one of each congressional district
+congressional_votes <- votes_clean |>
+  filter(!str_detect(SRPREC, regex("TOT", ignore_case = TRUE))) |>
+  mutate(across(starts_with("CNG"), ~ parse_number(as.character(.x), na = c("", "***")))) |>
+  group_by(CDDIST) |>
+  summarize(across(starts_with("CNG"), ~ sum(.x, na.rm = TRUE)), .groups = "drop")
 ```
 
 
@@ -114,11 +121,6 @@ candidates <- read_csv("/Users/finlayjennings/Desktop/Stat 133/project_4/Project
 official_data <- read_excel("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx")
 
 # Q1
-congressional_votes <- votes_clean |>
-  filter(!str_detect(SRPREC, regex("TOT", ignore_case = TRUE))) |>
-  mutate(across(starts_with("CNG"), ~ parse_number(as.character(.x), na = c("", "***")))) |>
-  group_by(CDDIST) |>
-  summarize(across(starts_with("CNG"), ~ sum(.x, na.rm = TRUE)), .groups = "drop")
 
 #  official district results
 official_raw <- read_excel("/Users/finlayjennings/Desktop/Stat 133/project_4/Project4-finlay/data/g24-results-by-district.xlsx", col_names = FALSE)
@@ -142,9 +144,9 @@ official_totals <- lapply(district_rows, function(i) {
 
   candidate_rows <- which(
     str_detect(coalesce(as.character(section[[2]]), ""),
-               regex("DEM|REP|IND|NPP", ignore_case = TRUE)) &
+               regex("DEM|REP|NPP", ignore_case = TRUE)) &
     str_detect(coalesce(as.character(section[[3]]), ""),
-               regex("DEM|REP|IND|NPP", ignore_case = TRUE)))
+               regex("DEM|REP|NPP", ignore_case = TRUE)))
 
   if (length(total_row) == 0 || length(candidate_rows) == 0) return(NULL)
 
@@ -167,7 +169,7 @@ precinct_party_totals <- votes_clean |>
   summarize(
     dem = sum(CNGDEM01, CNGDEM02, na.rm = TRUE),
     rep = sum(CNGREP01, CNGREP02, na.rm = TRUE),
-    ind = sum(CNGIND01, na.rm = TRUE),
+    npp = sum(CNGIND01, na.rm = TRUE),
     .groups = "drop")
 
 # official results in long format
@@ -191,8 +193,6 @@ comparison <- official_party_totals |>
   mutate(difference = precinct_votes - official_votes) |>
   arrange(CDDIST, party)
 
-print(comparison, n = 104)
-
 # summarize differences
 comparison |>
   summarize(
@@ -202,31 +202,18 @@ comparison |>
     largest_absolute_difference = max(abs(difference), na.rm = TRUE))
 
 # Q2
-
 # Democratic and Republican vote totals
 district_margins <- official_totals |>
-  mutate(
-    dem_votes = case_when(
-      party1 == "DEM" ~ official_candidate1,
-      party2 == "DEM" ~ official_candidate2,
-      TRUE ~ NA_real_),
-    rep_votes = case_when(
-      party1 == "REP" ~ official_candidate1,
-      party2 == "REP" ~ official_candidate2,
-      TRUE ~ NA_real_)) |>
-  filter(!is.na(dem_votes), !is.na(rep_votes)) |>
-  mutate(
-    vote_margin = abs(dem_votes - rep_votes),
+  mutate(vote_margin = abs(official_candidate1 - official_candidate2),
     winner = if_else(
-      dem_votes > rep_votes,
-      "Democrat",
-      "Republican")) |>
+      official_candidate1 > official_candidate2,
+      party1, party2)) |>
   arrange(vote_margin)
 
 # 10 closest races
 closest_races <- district_margins |>
   slice_head(n = 10) |>
-  select(CDDIST, dem_votes, dem_votes, winner, vote_margin)
+  select(CDDIST, official_candidate1, official_candidate2, party1, party2, winner, vote_margin)
 
 # Q3
 # number of each party seats
@@ -234,77 +221,54 @@ seat_counts <- district_margins |>
   count(winner, name = "seats") |>
   arrange(desc(seats))
 
-print(seat_counts)
-
-
 ```
 
 ```{r}
 #| label: part-4
 #| include: false
 
-district_stats <- district_margins |>
+#table with district stats
+district_stats <- official_totals |>
   mutate(
-    total_two_party_votes = dem_votes + rep_votes,
-    dem_share = dem_votes / total_two_party_votes,
-    rep_share = rep_votes / total_two_party_votes
-  )
-print(district_stats)
+    dem_votes = if_else(party1 == "DEM", official_candidate1, if_else(party2 == "DEM", official_candidate2, 0)),
+    rep_votes = if_else(party1 == "REP", official_candidate1, if_else(party2 == "REP", official_candidate2, 0)),
+    npp_votes = if_else(party1 == "NPP", official_candidate1, if_else(party2 == "NPP", official_candidate2, 0)),
+    total_votes = dem_votes + rep_votes + npp_votes, dem_share = dem_votes / total_votes,
+    winner = case_when(
+      dem_votes > pmax(rep_votes, npp_votes) ~ "Democrat",
+      rep_votes > pmax(dem_votes, npp_votes) ~ "Republican",
+      npp_votes > pmax(dem_votes, rep_votes) ~ "NPP"))
 
 # summary of seats
 party_summary <- tibble(
-  party = c("Democrat", "Republican"),
+  party = c("Democrat", "Republican", "NPP"),
   total_votes = c(
     sum(district_stats$dem_votes),
-    sum(district_stats$rep_votes)),
+    sum(district_stats$rep_votes),
+    sum(district_stats$npp_votes)),
   seats = c(
-    sum(district_stats$dem_votes > district_stats$rep_votes),
-    sum(district_stats$rep_votes > district_stats$dem_votes))) |>
+    sum(district_stats$winner == "Democrat", na.rm = TRUE),
+    sum(district_stats$winner == "Republican", na.rm = TRUE),
+    sum(district_stats$winner == "NPP", na.rm = TRUE))) |>
   mutate(
     vote_share = total_votes / sum(total_votes),
     seat_share = seats / sum(seats))
 
-print(party_summary)
-
-# seats won by party
-
-ggplot(party_summary, aes(x = party, y = seats)) +
-  geom_col() +
-  labs(
-    title = "California Congressional Seats by Party",
-    x = "Party",
-    y = "Seats Won") +
-  theme_minimal()
-
-# statewide party share
-
-ggplot(party_summary, aes(x = party, y = vote_share)) +
-  geom_col() +
-  scale_y_continuous(labels = scales::percent) +
-  labs(
-    title = "Statewide Two-Party Vote Share, 2024",
-    x = "Party",
-    y = "Share of Democratic and Republican Votes") +
-  theme_minimal()
-
 # mean-median score
+mean_median <- mean(
+  district_stats$dem_votes / (district_stats$dem_votes + district_stats$rep_votes), na.rm = TRUE) -
+  median(district_stats$dem_votes / (district_stats$dem_votes + district_stats$rep_votes), na.rm = TRUE)
 
-mean_median <- district_stats |>
-  summarize(
-    mean_dem_share = mean(dem_share),
-    median_dem_share = median(dem_share),
-    mean_median_score = mean_dem_share - median_dem_share)
-
-print(mean_median)
-
-ggplot(district_stats, aes(x = dem_share)) +
-  geom_histogram(bins = 10) +
-  labs(
-    title = "Democratic Vote Shares Across Districts",
-    x = "Democratic Vote Share",
-    y = "Number of Districts") +
-  theme_minimal()
-
+# efficiency gap
+efficiency_gap_votes <- district_stats |>
+  mutate(
+    dem_wasted = if_else(
+      dem_votes > rep_votes + npp_votes,
+      dem_votes - (dem_votes + rep_votes + npp_votes) / 2, dem_votes),
+    opposition_wasted = if_else(
+      rep_votes + npp_votes > dem_votes,
+      rep_votes + npp_votes - (dem_votes + rep_votes + npp_votes) / 2, rep_votes + npp_votes)) |>
+  summarize(efficiency_gap_votes = (sum(opposition_wasted) - sum(dem_wasted)) / sum(dem_votes + rep_votes + npp_votes))
 
 ```
 
@@ -375,10 +339,20 @@ district_results <- intersections |>
     .groups = "drop") |>
   mutate(
     dem_share = dem_votes / (dem_votes + rep_votes),
-    winner = if_else(dem_votes > rep_votes, "Democrat", "Republican"),
+    winner = case_when(dem_votes > rep_votes ~ "Democrat", rep_votes > dem_votes ~ "Republican")
     margin = abs(dem_votes - rep_votes))
 
-district_results
+# check every vote accounted for
+vote_check <- tibble(
+  party = c("Democrat", "Republican"),
+  original_votes = c(
+    sum(sr_data$dem_votes, na.rm = TRUE),
+    sum(sr_data$rep_votes, na.rm = TRUE)),
+  allocated_votes = c(
+    sum(district_results$dem_votes, na.rm = TRUE),
+    sum(district_results$rep_votes, na.rm = TRUE))) |>
+  mutate(
+    difference = allocated_votes - original_votes)
 
 # amount of wins for each party
 winner_count <- district_results |>
@@ -441,12 +415,8 @@ comparison_metrics <- tibble(
   republican_seats = c(
     sum(original_results$winner == "Republican"),
     sum(district_results$winner == "Republican")),
-  mean_median_score = c(
-    original_mean_median_score,
-    ab_mean_median_score),
-  efficiency_gap = c(
-    original_efficiency_gap,
-    ab_efficiency_gap))
+  mean_median_score = c(original_mean_median_score, ab_mean_median_score),
+  efficiency_gap = c(original_efficiency_gap, ab_efficiency_gap))
 ```
 
 # Results
@@ -507,19 +477,18 @@ Prop 50 redrew congressional voting districts in California, using the AB 604 ma
 
 # Data Cleaning
 
-To see what I needed to do with my data to clean it, I first looked at the length and width of the dataset, which was 25,245 rows and 76 columns. I then looked at the column types, and if there were any missing values, of which it said there was none. I also looked to see if there were any duplicate rows, and there were none. I also looked to see how many distinct values were in each column and it looked accurate. I then took a summary of all the data and made sure it looked normal, with no outliers. One limitation is the inaccuracy of the county Madera, which may have incomplete results. However, instead of omitting it from my data entirely, I will just make a not of it in my findings. Finally, I removed all the columns that had no values in any of the rows (i.e. all zeros, NA, or ***). The final data frame has 56 columns and 25,245 rows
+To see what I needed to do with my data to clean it, I first looked at the length and width of the dataset, which was 25,245 rows and 76 columns. I then looked at the column types, and if there were any missing values, of which it said there was none. I also looked to see if there were any duplicate rows. I also looked to see how many distinct values were in each column and it looked accurate. I then took a summary of all the data and made sure it looked normal, with no outliers. One limitation is the inaccuracy of the county Madera, which may have incomplete results. However, instead of omitting it from my data entirely, I will just make a not of it in my findings. Finally, I removed all the columns that had no values in any of the rows (i.e. all zeros, NA, or ***). The final data frame has 56 columns and 25,245 rows. Another limitation was that district 37 had NPP instead of REP for their party 2, so I had to account for this in my calculations. Some rows also had two DEMs or two REPs, or the two were switched.
 
 {{< page-code part-2 >}}
 
 # Exploratory Analysis
 
 Question 1: Do your precinct totals agree with the official district totals?
-No, not all of them. Only 2 districts matched exactly, where there were 96 districts that did not match. The largest discrepency was 526 votes. These discrepancies may be from precinct records with unavailable congressional vote counts (***) or other differences in how the datasets were compiled. Generally, they are similar but not exactly the same.
+No, not all of them. Only 3 values matched exactly, where there were 96 districts that did not match. The largest discrepency was 526 votes. These discrepancies may be from precinct records with unavailable congressional vote counts (***) or other differences in how the datasets were compiled. Generally, they are similar but not exactly the same.
 
 ```{r}
 #| title: "Do my precinct totals agree with the official district totals?"
-head(precinct_party_totals, 10) |>
-  gt()
+gt(print(comparison, n = 104))
 ```
 
 Question 2: Which congressional districts had the closest races?
@@ -533,14 +502,14 @@ ggplot(closest_races, aes(
   geom_col() +
   coord_flip() +
   labs(
-    title = "The 10 Closest California Congressional Races in 2024",
+    title = "Closest California Congressional Races in 2024",
     x = "Congressional District",
     y = "Vote Margin") +
   theme_minimal()
 ```
 
 Question 3: How many congressional seats did each party win in 2024?
-In 2024, Democrats gained 39 seats and Republicans had 8, with Democrats holding the majority seats by 31 seats.
+In 2024, Democrats gained 43 seats and Republicans had 9, with Democrats holding the majority seats by 34 seats.
 
 ```{r}
 #| title: "How many congressional seats did each party win in 2024?"
@@ -558,7 +527,16 @@ ggplot(seat_counts, aes(x = winner, y = seats)) +
 
 # Partisan Advantage
 
-These histograms help show whether Democratic support was spread relatively evenly across districts or concentrated in certain districts. Districts with higher Democratic vote shares were more favorable to Democratic candidates, while districts with lower shares were more favorable to Republican candidates. The first histogram shows the congressional seats, separated by party: the Democrats had 39 and the Republicans had 8. The second histogram shows the vote share between each party across the entire state, where the margin is much smaller, with Democrats just below 60% and Republicans just above 40%. The third histogram shows the Democratic vote share across all districts, with a partially normal distribution with two peaks. 
+These histograms help show whether Democratic support was spread relatively evenly across districts or concentrated in certain districts. Districts with higher Democratic vote shares were more favorable to Democratic candidates, while districts with lower shares were more favorable to Republican candidates. The first histogram shows the congressional seats, separated by party: the Democrats had 43 and the Republicans had 9. The second histogram shows the vote share between each party across the entire state, where the margin is much smaller, with Democrats just below 60% and Republicans just above 40%. The third histogram shows the Democratic vote share across all districts, with a partially normal distribution with two peaks. 
+
+```{r}
+partisan_metrics <- tibble(
+  statistic = c("Mean-Median Score", "Efficiency Gap"),
+  value = c(mean_median, efficiency_gap_votes))
+
+partisan_metrics |>
+  gt()
+```
 
 ```{r}
 ggplot(party_summary, aes(x = party, y = seats)) +
@@ -595,6 +573,14 @@ ggplot(district_stats, aes(x = dem_share)) +
 
 # Re-running the 2024 Election: Area-weighted Interpolation
 
-I used method A, which was area-weighted interpolation. I used the given code to first fix some of the geometries that were inconsistent with the truth. I then loaded the geometries of the proposed congressional map and checked for duplicate keys, and removed the 20 rows that were missing their SRPREC keys, and instead had NA values. I assumed the voters were distributed evenly throughout each precinct, so I estimated each party’s votes in a district by multiplying the precinct’s vote totals by the fraction of its area that overlapped that district. I also summed the estimated Democratic and Republican votes for each of the 52 proposed districts to determine the district's winner and vote margin. To see if I preserved every vote, I compared the total estimated votes across all districts with the original precinct vote totals; because some precinct vote counts were missing and were treated as zero (if they were ***), I needed to account for these missing values. Not all of the votes were kept because some were missing. Area-weighted interpolation can cause error because voters are not necessarily distributed evenly across precincts, but there is no way of knowing how they are distributed by simply looking at the given data.
+I used method A, which was area-weighted interpolation. I used the given code to first fix some of the geometries that were inconsistent with the truth. I then loaded the geometries of the proposed congressional map and checked for duplicate keys, and removed the 20 rows that were missing their SRPREC keys, and instead had NA values. I assumed the voters were distributed evenly throughout each precinct, so I estimated each party’s votes in a district by multiplying the precinct’s vote totals by the fraction of its area that overlapped that district. I also summed the estimated Democratic and Republican votes for each of the 52 proposed districts to determine the district's winner and vote margin. To see if I preserved every vote, I compared the total estimated votes across all districts with the original precinct vote totals; because some precinct vote counts were missing and were treated as zero (if they were ***), I needed to account for these missing values. Not all of the votes were kept because some were missing, and this table shows that theres are slight differences. It should be noted that the differences include decimals because when using area-weighted interpolation, this divides the vote shares evenly thorughout each precinct. Area-weighted interpolation can cause error because voters are not necessarily distributed evenly across precincts, but there is no way of knowing how they are distributed by simply looking at the given data.
+
+```{r}
+gt(vote_check)
+gt(district_results)
+gt(winner_count)
+
+
+```
 
 {{< page-code part-5 >}}
