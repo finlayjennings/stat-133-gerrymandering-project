@@ -183,7 +183,7 @@ official_party_totals <- bind_rows(
 
 # precinct results in long format
 precinct_long <- precinct_party_totals |>
-  pivot_longer(c(dem, rep, ind), names_to = "party", values_to = "precinct_votes") |>
+  pivot_longer(c(dem, rep, npp), names_to = "party", values_to = "precinct_votes") |>
   mutate(party = toupper(str_trim(party)))
 
 # compare precinct totals with official totals
@@ -339,7 +339,7 @@ district_results <- intersections |>
     .groups = "drop") |>
   mutate(
     dem_share = dem_votes / (dem_votes + rep_votes),
-    winner = case_when(dem_votes > rep_votes ~ "Democrat", rep_votes > dem_votes ~ "Republican")
+    winner = case_when(dem_votes > rep_votes ~ "Democrat", rep_votes > dem_votes ~ "Republican"),
     margin = abs(dem_votes - rep_votes))
 
 # check every vote accounted for
@@ -373,29 +373,74 @@ ab_mean_median_score <- mean(district_results$dem_share) - median(district_resul
 # original 2024 map
 original_results <- official_totals |>
   mutate(
-    dem = if_else(party1 == "DEM", official_candidate1, official_candidate2),
-    rep = if_else(party1 == "REP", official_candidate1, official_candidate2),
+    dem = if_else(party1 == "DEM", official_candidate1,
+                  if_else(party2 == "DEM", official_candidate2, 0)),
+    rep = if_else(party1 == "REP", official_candidate1,
+                  if_else(party2 == "REP", official_candidate2, 0)),
+    npp = if_else(party1 == "NPP", official_candidate1,
+                  if_else(party2 == "NPP", official_candidate2, 0)),
     dem_share = dem / (dem + rep),
-    winner = if_else(dem > rep, "Democrat", "Republican"))
+    winner = case_when(
+      dem > rep & dem > npp ~ "Democrat",
+      rep > dem & rep > npp ~ "Republican",
+      npp > dem & npp > rep ~ "NPP",
+      TRUE ~ "Tie"))
 
-original_mean_median_score <- mean(original_results$dem_share) - median(original_results$dem_share)
+# exclude district 37 for two-party mean-median calculation becuase of NPP
+original_two_party <- original_results |>
+  filter(rep > 0)
+
+original_mean_median_score <- mean(original_two_party$dem_share) -
+  median(original_two_party$dem_share)
 
 # wasted votes for AB 604
-district_results <- district_results |>
-  mutate(dem_wasted = if_else(winner == "Democrat", dem_votes - (dem_votes + rep_votes) / 2, dem_votes),
-    rep_wasted = if_else(winner == "Republican", rep_votes - (dem_votes + rep_votes) / 2, rep_votes))
+ab_results <- district_results |>
+  mutate(
+    dem_wasted = if_else(
+      winner == "Democrat",
+      dem_votes - (dem_votes + rep_votes) / 2,
+      dem_votes),
+    rep_wasted = if_else(
+      winner == "Republican",
+      rep_votes - (dem_votes + rep_votes) / 2,
+      rep_votes))
 
 # efficiency gap for AB 604
-ab_efficiency_gap <- (sum(district_results$rep_wasted) - sum(district_results$dem_wasted)) / sum(district_results$dem_votes + district_results$rep_votes)
+ab_efficiency_gap <- (sum(ab_results$rep_wasted) - sum(ab_results$dem_wasted)) / sum(ab_results$dem_votes + ab_results$rep_votes)
 
 
 # wasted votes for original map
-original_results <- original_results |>
-  mutate(dem_wasted = if_else(winner == "Democrat", dem - (dem + rep) / 2, dem),
-    rep_wasted = if_else(winner == "Republican", rep - (dem + rep) / 2, rep))
+# original 2024 map
+original_results <- official_totals |>
+  mutate(
+    dem = if_else(party1 == "DEM", official_candidate1,
+                  if_else(party2 == "DEM", official_candidate2, 0)),
+    rep = if_else(party1 == "REP", official_candidate1,
+                  if_else(party2 == "REP", official_candidate2, 0)),
+    npp = if_else(party1 == "NPP", official_candidate1,
+                  if_else(party2 == "NPP", official_candidate2, 0)),
+    dem_share = dem / (dem + rep),
+    winner = case_when(
+      dem > rep & dem > npp ~ "Democrat",
+      rep > dem & rep > npp ~ "Republican",
+      npp > dem & npp > rep ~ "NPP"))
 
-# efficiency gap for original map
-original_efficiency_gap <- (sum(original_results$rep_wasted) - sum(original_results$dem_wasted)) / sum(original_results$DEM + original_results$REP)
+# exclude District 37 for two-party efficiency gap
+original_two_party <- original_results |>
+  filter(rep > 0)
+
+# calculate wasted votes for original map
+original_two_party <- original_two_party |>
+  mutate(
+    dem_wasted = if_else(
+      winner == "Democrat",
+      dem - (dem + rep) / 2, dem),
+    rep_wasted = if_else(
+      winner == "Republican",
+      rep - (dem + rep) / 2, rep))
+
+# efficiency gap for original 2024 map
+original_efficiency_gap <- (sum(original_two_party$rep_wasted) - sum(original_two_party$dem_wasted)) / sum(original_two_party$dem + original_two_party$rep)
 
 # SB 604 results
 ab604_results <- ab604 |>
@@ -421,8 +466,9 @@ comparison_metrics <- tibble(
 
 # Results
 
-My results comparing the actual 2024 congressional results with the proposed results from the AB 604 data show that Democrats would have gained 3 more congressional seats if the AB 604 map was used, so 46 total. It also shows that the efficiency gap was larger, so there were more wasted votes (because Republicans were less represented). The mean-median score was also higher with the proposed map, so the means is higher than the medians on average, meaning a more partisan skew. One of the Republican votes are missing, which is from the 37th district, where it was actually labelled NPP. Something to note is that we must assume is that all of the voters are distributed evenly throughout each precinct, becuase of the area-interpolation method. So, these results may differ from an actual election under the proposed map.
+My results comparing the actual 2024 congressional results with the proposed results from the AB 604 data show that Democrats would have gained 3 more congressional seats if the AB 604 map was used, so 46 total instead of the actual number, 43. It also shows that the efficiency gap was larger, so there were more wasted votes (because Republicans were less represented). The mean-median score was also higher with the proposed map, so the means is higher than the medians on average, meaning a more partisan skew. One of the Republican votes are missing, which is from the 37th district, where it was actually labelled NPP. Something to note is that we must assume is that all of the voters are distributed evenly throughout each precinct, becuase of the area-interpolation method. So, these results may differ from an actual election under the proposed map.
 
+### Row
 ```{r}
 #| title: "Comparison Table"
 comparison_metrics |>
@@ -440,7 +486,9 @@ comparison_metrics |>
     decimals = 3)
 ```
 
-## Row
+### Row
+
+## Column
 
 ```{r}
 #| title: "AB 604 Results"
@@ -483,6 +531,8 @@ To see what I needed to do with my data to clean it, I first looked at the lengt
 
 # Exploratory Analysis
 
+### Column
+
 Question 1: Do your precinct totals agree with the official district totals?
 No, not all of them. Only 3 values matched exactly, where there were 96 districts that did not match. The largest discrepency was 526 votes. These discrepancies may be from precinct records with unavailable congressional vote counts (***) or other differences in how the datasets were compiled. Generally, they are similar but not exactly the same.
 
@@ -490,6 +540,10 @@ No, not all of them. Only 3 values matched exactly, where there were 96 district
 #| title: "Do my precinct totals agree with the official district totals?"
 gt(print(comparison, n = 104))
 ```
+
+
+### Column
+
 
 Question 2: Which congressional districts had the closest races?
 I printed the ten districts with the smallest margins. The smallest margin was district 13, with a difference of 187 votes. There is a steep ramp up, shown by the plot, where the tenth closest race was won by 30,643 votes.
@@ -508,6 +562,7 @@ ggplot(closest_races, aes(
   theme_minimal()
 ```
 
+### Column
 Question 3: How many congressional seats did each party win in 2024?
 In 2024, Democrats gained 43 seats and Republicans had 9, with Democrats holding the majority seats by 34 seats.
 
@@ -529,6 +584,8 @@ ggplot(seat_counts, aes(x = winner, y = seats)) +
 
 These histograms help show whether Democratic support was spread relatively evenly across districts or concentrated in certain districts. Districts with higher Democratic vote shares were more favorable to Democratic candidates, while districts with lower shares were more favorable to Republican candidates. The first histogram shows the congressional seats, separated by party: the Democrats had 43 and the Republicans had 9. The second histogram shows the vote share between each party across the entire state, where the margin is much smaller, with Democrats just below 60% and Republicans just above 40%. The third histogram shows the Democratic vote share across all districts, with a partially normal distribution with two peaks. 
 
+### Row
+
 ```{r}
 partisan_metrics <- tibble(
   statistic = c("Mean-Median Score", "Efficiency Gap"),
@@ -538,6 +595,9 @@ partisan_metrics |>
   gt()
 ```
 
+
+### Row
+## Column
 ```{r}
 ggplot(party_summary, aes(x = party, y = seats)) +
   geom_col() +
@@ -548,6 +608,7 @@ ggplot(party_summary, aes(x = party, y = seats)) +
   theme_minimal()
 ```
 
+## Column
 ```{r}
 ggplot(party_summary, aes(x = party, y = vote_share)) +
   geom_col() +
@@ -559,6 +620,7 @@ ggplot(party_summary, aes(x = party, y = vote_share)) +
   theme_minimal()
 ```
 
+## Column
 ```{r}
 ggplot(district_stats, aes(x = dem_share)) +
   geom_histogram(bins = 10) +
@@ -573,14 +635,21 @@ ggplot(district_stats, aes(x = dem_share)) +
 
 # Re-running the 2024 Election: Area-weighted Interpolation
 
-I used method A, which was area-weighted interpolation. I used the given code to first fix some of the geometries that were inconsistent with the truth. I then loaded the geometries of the proposed congressional map and checked for duplicate keys, and removed the 20 rows that were missing their SRPREC keys, and instead had NA values. I assumed the voters were distributed evenly throughout each precinct, so I estimated each party’s votes in a district by multiplying the precinct’s vote totals by the fraction of its area that overlapped that district. I also summed the estimated Democratic and Republican votes for each of the 52 proposed districts to determine the district's winner and vote margin. To see if I preserved every vote, I compared the total estimated votes across all districts with the original precinct vote totals; because some precinct vote counts were missing and were treated as zero (if they were ***), I needed to account for these missing values. Not all of the votes were kept because some were missing, and this table shows that theres are slight differences. It should be noted that the differences include decimals because when using area-weighted interpolation, this divides the vote shares evenly thorughout each precinct. Area-weighted interpolation can cause error because voters are not necessarily distributed evenly across precincts, but there is no way of knowing how they are distributed by simply looking at the given data.
+I used method A, which was area-weighted interpolation. I used the given code to first fix some of the geometries that were inconsistent. I then loaded the geometries of the proposed congressional map and checked for duplicate keys, and removed the 20 rows that were missing their SRPREC keys, and instead had NA values. I assumed the voters were distributed evenly throughout each precinct, so I estimated each party’s votes in a district by multiplying the precinct’s vote totals by the fraction of its area that overlapped that district. I also summed the estimated Democratic and Republican votes for each of the 52 proposed districts to determine the district's winner and vote margin. To see if I preserved every vote, I compared the total estimated votes across all districts with the original precinct vote totals; because some precinct vote counts were missing and were treated as zero (if they were ***), I needed to account for these missing values. Not all of the votes were kept because some were missing, and this table shows that theres are slight differences. It should be noted that the differences include decimals because when using area-weighted interpolation, this divides the vote shares evenly thorughout each precinct. Area-weighted interpolation can cause error because voters are not necessarily distributed evenly across precincts, but there is no way of knowing how they are distributed by simply looking at the given data.
 
+### Column
 ```{r}
 gt(vote_check)
+```
+
+### Column
+```{r}
 gt(district_results)
+```
+
+### Column
+```{r}
 gt(winner_count)
-
-
 ```
 
 {{< page-code part-5 >}}
